@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>net.officefloor</groupId>
+		<artifactId>officespring</artifactId>
+		<version>${revision}</version>
+	</parent>
+	<groupId>net.officefloor.tutorial</groupId>
+	<artifactId>tutorials</artifactId>
+	<packaging>pom</packaging>
+	<name>Tutorials</name>
+	<description>Tutorials for OfficeFloor</description>
+	<modules>
+		<module>springboot</module>
+		<module>spring_officefloor</module>
+		<module>native</module>
+		<module>features</module>
+		<module>legacy</module>
+		<module>reference</module>
+	</modules>
+	<properties>
+		<maven.deploy.skip>true</maven.deploy.skip>
+	</properties>
+	<build>
+		<plugins>
+			<plugin>
+				<!-- Only license tutorial and verification. -->
+				<!-- Developers may use tutorial code as seed. -->
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>license-maven-plugin</artifactId>
+				<configuration>
+					<roots>
+						<root>src/site</root>
+						<root>src/test/verifier</root>
+					</roots>
+				</configuration>
+			</plugin>
+			<plugin>
+				<!-- Do not deploy tutorials. Not libraries for including in projects. -->
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-deploy-plugin</artifactId>
+				<configuration>
+					<skip>true</skip>
+				</configuration>
+			</plugin>
+			<plugin>
+				<!-- Do not generate JavaDoc for tutorials. Tutorial code is explained by tutorial content. -->
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-javadoc-plugin</artifactId>
+				<configuration>
+					<skip>true</skip>
+				</configuration>
+			</plugin>
+		</plugins>
+	</build>
+	<dependencies>
+		<dependency>
+			<groupId>org.junit.jupiter</groupId>
+			<artifactId>junit-jupiter</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.junit.vintage</groupId>
+			<artifactId>junit-vintage-engine</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>junit</groupId>
+			<artifactId>junit</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+	<profiles>
+		<profile>
+			<!-- Ensure tutorials are excluded when releasing to Maven Central -->
+			<id>release-to-maven-central</id>
+			<activation>
+				<property>
+					<name>officefloor-deploy</name>
+					<value>sonatype</value>
+				</property>
+			</activation>
+			<properties>
+				<!-- Exclude own artifact from staging: skipPublishing is checked after staging -->
+				<excludeArtifacts>${project.artifactId}</excludeArtifacts>
+			</properties>
+			<build>
+				<plugins>
+					<plugin>
+						<!-- Do not publish tutorials to Maven Central -->
+						<groupId>org.sonatype.central</groupId>
+						<artifactId>central-publishing-maven-plugin</artifactId>
+						<configuration>
+							<skipPublishing>true</skipPublishing>
+						</configuration>
+					</plugin>
+					<plugin>
+						<!-- Do not create source JARs for tutorials during release -->
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-source-plugin</artifactId>
+						<configuration>
+							<skipSource>true</skipSource>
+						</configuration>
+					</plugin>
+					<plugin>
+						<!-- Do not generate JavaDoc for tutorials during release -->
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-javadoc-plugin</artifactId>
+						<configuration>
+							<skip>true</skip>
+						</configuration>
+					</plugin>
+					<plugin>
+						<!-- Do not GPG sign tutorial artifacts during release -->
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-gpg-plugin</artifactId>
+						<configuration>
+							<skip>true</skip>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+	</profiles>
+</project>
