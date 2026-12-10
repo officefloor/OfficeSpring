@@ -28,7 +28,7 @@ Migrate Servlet Tutorial
 
   This tutorial provides the typical steps in migrating a Servlet / Filter to avoid dependency on JEE.  It also enables simpler code that can take advantage of all the OfficeFloor features.
    
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/legacy/ServletHttpServer}Tutorial Source}}
+  {{{https://github.com/officefloor/OfficeSpring/tree/master/tutorials/legacy/ServletHttpServer}Tutorial Source}}
 
 
 
@@ -42,7 +42,7 @@ Migrate Servlet Tutorial
 
    [[1]] Remove extending HttpServlet
      
-   [[1]] Replace the HttpServletRequest, HttpServletResponse with {{{/apidocs/net/officefloor/server/http/ServerHttpConnection.html}ServerHttpConnection}}.
+   [[1]] Replace the HttpServletRequest, HttpServletResponse with {{{https://framework.officefloor.net/apidocs/net/officefloor/server/http/ServerHttpConnection.html}ServerHttpConnection}}.
    
    [[1]] Optionally use parameters for various inputs.  Not relevant in above Servlet.
    
@@ -72,7 +72,7 @@ Migrate Servlet Tutorial
      
    [[1]] Follow steps in migrating a Servlet.  In this case a query parameter is used.
    
-   [[1]] Migrate FilterChain to a {{{/apidocs/net/officefloor/plugin/clazz/FlowInterface.html}@FlowInterface}}.
+   [[1]] Migrate FilterChain to a {{{https://framework.officefloor.net/apidocs/net/officefloor/plugin/clazz/FlowInterface.html}@FlowInterface}}.
    
   The resulting migrated code is as follows:
   

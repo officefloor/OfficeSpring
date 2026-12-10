@@ -41,7 +41,7 @@ Spring Actuator with OfficeFloor REST
   This tutorial demonstrates a Spring Boot application that exposes a custom OfficeFloor REST endpoint
   at <<<GET /status>>> while Actuator's <<<GET /actuator/health>>> continues to work unchanged.
 
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/springboot/SpringRestActuatorHttpServer}Tutorial Source}}
+  {{{https://github.com/officefloor/OfficeSpring/tree/master/tutorials/springboot/SpringRestActuatorHttpServer}Tutorial Source}}
 
 
 

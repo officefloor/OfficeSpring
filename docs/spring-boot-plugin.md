@@ -7,7 +7,7 @@ slowly erodes into a tangle. OfficeFloor stops that. Each endpoint is one YAML f
 its steps in order. Each step is one small Java class. Spring's dependency injection keeps doing
 what it does. OfficeFloor adds the orchestration on top.
 
-Website and tutorials: [https://officefloor.net](https://officefloor.net)
+Website and tutorials: [https://spring.officefloor.net](https://spring.officefloor.net)
 
 ## Why Function Injection stops AI eroding your code
 

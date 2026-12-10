@@ -31,7 +31,7 @@ ZIO Tutorial
   The application retrieves a message from an H2 database via a Spring Data JPA repository and
   returns it in an HTTP response.
 
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/springboot/SpringRestZioHttpServer}Tutorial Source}}
+  {{{https://github.com/officefloor/OfficeSpring/tree/master/tutorials/springboot/SpringRestZioHttpServer}Tutorial Source}}
 
 
 

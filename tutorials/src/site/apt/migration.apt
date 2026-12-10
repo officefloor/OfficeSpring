@@ -112,19 +112,19 @@ OfficeFloor Migration Guide
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
 || Tutorial                                                    || Description                                               || Covered
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./native/native-core/RestHttpServer/index.html}REST}}            | Declare REST endpoints as YAML configuration; dependency inject request data and services. | REST\
+| {{{https://framework.officefloor.net/tutorials/native/native-core/RestHttpServer/index.html}REST}}            | Declare REST endpoints as YAML configuration; dependency inject request data and services. | REST\
 |                                                              |                                                            | @PathParameter , HttpException
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./native/native-core/DiPojoHttpServer/index.html}Dependency Injection}} | Dependency inject plain old Java objects (POJOs) into REST procedures. | Dependency Injection
+| {{{https://framework.officefloor.net/tutorials/native/native-core/DiPojoHttpServer/index.html}Dependency Injection}} | Dependency inject plain old Java objects (POJOs) into REST procedures. | Dependency Injection
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./native/native-core/EnvironmentHttpServer/index.html}Environment}} | Configure application behaviour across environments using properties and profiles. | @Property , Profile
+| {{{https://framework.officefloor.net/tutorials/native/native-core/EnvironmentHttpServer/index.html}Environment}} | Configure application behaviour across environments using properties and profiles. | @Property , Profile
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./native/native-core/LoggerHttpServer/index.html}Logging}}       | Inject loggers that identify their location within the application. | Logger
+| {{{https://framework.officefloor.net/tutorials/native/native-core/LoggerHttpServer/index.html}Logging}}       | Inject loggers that identify their location within the application. | Logger
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./native/native-core/SwaggerHttpServer/index.html}OpenAPI / Swagger}} | Generate OpenAPI documentation from native OfficeFloor REST YAML endpoint declarations. | {{{https://www.openapis.org/}OpenAPI}}\
+| {{{https://framework.officefloor.net/tutorials/native/native-core/SwaggerHttpServer/index.html}OpenAPI / Swagger}} | Generate OpenAPI documentation from native OfficeFloor REST YAML endpoint declarations. | {{{https://www.openapis.org/}OpenAPI}}\
 |                                                              |                                                            | {{{https://swagger.io/}Swagger}}
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./native/native-core/ExceptionHttpServer/index.html}Exception Handling}} | Handle and map exceptions within native OfficeFloor REST flows. | @Parameter\
+| {{{https://framework.officefloor.net/tutorials/native/native-core/ExceptionHttpServer/index.html}Exception Handling}} | Handle and map exceptions within native OfficeFloor REST flows. | @Parameter\
 |                                                              |                                                            | Exception handling
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
 
@@ -136,11 +136,11 @@ OfficeFloor Migration Guide
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
 || Tutorial                                                    || Description                                               || Covered
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./native/native-persistence/DatabaseHttpServer/index.html}Database}} | Dependency inject a customised managed object backed by a database connection pool. | ManagedObjectSource
+| {{{https://framework.officefloor.net/tutorials/native/native-persistence/DatabaseHttpServer/index.html}Database}} | Dependency inject a customised managed object backed by a database connection pool. | ManagedObjectSource
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
 | {{{./native/native-persistence/TransactionHttpServer/index.html}Transaction}} | Govern transactions across multiple procedures within a REST flow. | Governance
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./native/native-persistence/FlywayHttpServer/index.html}Flyway}} | Run Flyway schema migrations on application start up. | {{{https://flywaydb.org/}Flyway}}
+| {{{https://framework.officefloor.net/tutorials/native/native-persistence/FlywayHttpServer/index.html}Flyway}} | Run Flyway schema migrations on application start up. | {{{https://flywaydb.org/}Flyway}}
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
 
 
@@ -151,20 +151,20 @@ OfficeFloor Migration Guide
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
 || Tutorial                                                    || Description                                               || Covered
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./native/native-security/AuthenticationHttpServer/index.html}Authentication}} | Configure HTTP authentication across REST endpoints. | Authentication
+| {{{https://framework.officefloor.net/tutorials/native/native-security/AuthenticationHttpServer/index.html}Authentication}} | Configure HTTP authentication across REST endpoints. | Authentication
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./native/native-security/JwtHttpServer/index.html}JWT}}          | Single-server application with combined JWT security and authority. | JWT Security\
+| {{{https://framework.officefloor.net/tutorials/native/native-security/JwtHttpServer/index.html}JWT}}          | Single-server application with combined JWT security and authority. | JWT Security\
 |                                                              |                                                            | JWT Authority
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./native/native-security/JwtAuthorityHttpServer/index.html}JWT Authority}} | Dedicated JWT authority server issuing and renewing tokens. | JWT Authority
+| {{{https://framework.officefloor.net/tutorials/native/native-security/JwtAuthorityHttpServer/index.html}JWT Authority}} | Dedicated JWT authority server issuing and renewing tokens. | JWT Authority
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./native/native-security/JwtResourceHttpServer/index.html}JWT Resource}} | JWT-secured resource server validating tokens issued by a separate authority. | JWT Security
+| {{{https://framework.officefloor.net/tutorials/native/native-security/JwtResourceHttpServer/index.html}JWT Resource}} | JWT-secured resource server validating tokens issued by a separate authority. | JWT Security
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./native/native-security/SessionHttpServer/index.html}Session}}  | Store and retrieve state between requests using the HTTP session. | @HttpSessionStateful
+| {{{https://framework.officefloor.net/tutorials/native/native-security/SessionHttpServer/index.html}Session}}  | Store and retrieve state between requests using the HTTP session. | @HttpSessionStateful
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./native/native-security/SecurePageHttpServer/index.html}Secure Page}} | Require HTTPS for an entire page and its links. | Template Secure
+| {{{https://framework.officefloor.net/tutorials/native/native-security/SecurePageHttpServer/index.html}Secure Page}} | Require HTTPS for an entire page and its links. | Template Secure
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./native/native-security/SecureLinkHttpServer/index.html}Secure Link}} | Require HTTPS for an individual link within a page. | Link Secure
+| {{{https://framework.officefloor.net/tutorials/native/native-security/SecureLinkHttpServer/index.html}Secure Link}} | Require HTTPS for an individual link within a page. | Link Secure
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
 
 
@@ -177,17 +177,17 @@ OfficeFloor Migration Guide
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
 || Tutorial                                                    || Description                                               || Covered
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./native/native-infrastructure/TeamHttpServer/index.html}Thread Injection}} | Assign specific thread teams to procedures to performance-tune the application. | Thread Injection
+| {{{https://framework.officefloor.net/tutorials/native/native-infrastructure/TeamHttpServer/index.html}Thread Injection}} | Assign specific thread teams to procedures to performance-tune the application. | Thread Injection
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./native/native-infrastructure/ThreadAffinityHttpServer/index.html}Thread Affinity}} | Bind procedures to CPU cores using the Executive for cache-friendly execution. | Executive
+| {{{https://framework.officefloor.net/tutorials/native/native-infrastructure/ThreadAffinityHttpServer/index.html}Thread Affinity}} | Bind procedures to CPU cores using the Executive for cache-friendly execution. | Executive
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./native/native-infrastructure/StartBeforeHttpServer/index.html}Start-up Ordering}} | Declare ordered start-up dependencies between ManagedObjectSource instances. | start-before , start-after
+| {{{https://framework.officefloor.net/tutorials/native/native-infrastructure/StartBeforeHttpServer/index.html}Start-up Ordering}} | Declare ordered start-up dependencies between ManagedObjectSource instances. | start-before , start-after
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./native/native-infrastructure/ConstantCacheHttpServer/index.html}Cache}} | Cache constant values to avoid repeated computation or lookup. | {{{/apidocs/net/officefloor/cache/Cache.html}Cache}}
+| {{{https://github.com/officefloor/OfficeExtras/tree/master/tutorials/native/infrastructure/ConstantCacheHttpServer}Cache}} | Cache constant values to avoid repeated computation or lookup. | {{{https://github.com/officefloor/OfficeExtras/blob/master/cache/officecache/src/main/java/net/officefloor/cache/Cache.java}Cache}}
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./native/native-infrastructure/ActivityHttpServer/index.html}Activity}} | Modularise REST YAML configuration into reusable Activity units. | Activity (Section)
+| {{{https://framework.officefloor.net/tutorials/native/native-infrastructure/ActivityHttpServer/index.html}Activity}} | Modularise REST YAML configuration into reusable Activity units. | Activity (Section)
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./native/native-infrastructure/TestHttpServer/index.html}Testing}} | Unit, system, and integration test OfficeFloor REST applications. | Unit / System / Integration testing
+| {{{https://framework.officefloor.net/tutorials/native/native-infrastructure/TestHttpServer/index.html}Testing}} | Unit, system, and integration test OfficeFloor REST applications. | Unit / System / Integration testing
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
 
 
@@ -199,7 +199,7 @@ OfficeFloor Migration Guide
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
 || Tutorial                                                    || Description                                               || Covered
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./native/native-core/StaticContentHttpServer/index.html}Static Content}} | Serve SPA assets (HTML, CSS, JavaScript) from the <<<PUBLIC/>>> classpath directory alongside REST endpoints. | /PUBLIC
+| {{{https://framework.officefloor.net/tutorials/native/native-core/StaticContentHttpServer/index.html}Static Content}} | Serve SPA assets (HTML, CSS, JavaScript) from the <<<PUBLIC/>>> classpath directory alongside REST endpoints. | /PUBLIC
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
 
 
@@ -212,15 +212,15 @@ OfficeFloor Migration Guide
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
 || Tutorial                                                    || Description                                               || Covered
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./features/features-polyglot/ScalaHttpServer/index.html}Scala}}    | Implement native OfficeFloor procedure logic in Scala. | Polyglot Scala\
+| {{{https://framework.officefloor.net/tutorials/features/features-polyglot/ScalaHttpServer/index.html}Scala}}    | Implement native OfficeFloor procedure logic in Scala. | Polyglot Scala\
 |                                                              |                                                            | Scala Procedure
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./features/features-polyglot/JavaScriptHttpServer/index.html}JavaScript}} | Implement native OfficeFloor procedure logic in JavaScript via GraalVM. | Polyglot JavaScript\
+| {{{https://framework.officefloor.net/tutorials/features/features-polyglot/JavaScriptHttpServer/index.html}JavaScript}} | Implement native OfficeFloor procedure logic in JavaScript via GraalVM. | Polyglot JavaScript\
 |                                                              |                                                            | GraalVM
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./features/features-polyglot/CatsHttpServer/index.html}Cats Effect}} | Integrate Cats Effect functional IO into native OfficeFloor REST composition. | {{{https://typelevel.org/cats-effect/}Cats Effect}}
+| {{{https://framework.officefloor.net/tutorials/features/features-polyglot/CatsHttpServer/index.html}Cats Effect}} | Integrate Cats Effect functional IO into native OfficeFloor REST composition. | {{{https://typelevel.org/cats-effect/}Cats Effect}}
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./features/features-polyglot/ZioHttpServer/index.html}ZIO}}        | Integrate ZIO functional effects into native OfficeFloor REST composition. | {{{https://zio.dev}ZIO}}
+| {{{https://framework.officefloor.net/tutorials/features/features-polyglot/ZioHttpServer/index.html}ZIO}}        | Integrate ZIO functional effects into native OfficeFloor REST composition. | {{{https://zio.dev}ZIO}}
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
 
 
@@ -236,10 +236,10 @@ OfficeFloor Migration Guide
 | {{{./features/features-reactive/ReactorHttpServer/index.html}Reactor}} | Integrate Project Reactor publishers and subscribers as OfficeFloor procedures. | {{{https://projectreactor.io/}Project Reactor}}\
 |                                                              |                                                            | Reactive streams
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./features/features-reactive/R2dbcHttpServer/index.html}R2DBC}}    | Reactive relational database access using R2DBC within OfficeFloor REST composition. | {{{https://r2dbc.io}R2DBC}}\
+| {{{https://github.com/officefloor/OfficeExtras/tree/master/tutorials/features/reactive/R2dbcHttpServer}R2DBC}}    | Reactive relational database access using R2DBC within OfficeFloor REST composition. | {{{https://r2dbc.io}R2DBC}}\
 |                                                              |                                                            | Reactive database
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./features/features-reactive/VertxSqlClientHttpServer/index.html}Vertx SQL Client}} | High-performance database interaction using the Vert.x SQL Client. | {{{https://github.com/eclipse-vertx/vertx-sql-client}Vertx SQL Client}}
+| {{{https://github.com/officefloor/OfficeExtras/tree/master/tutorials/features/reactive/VertxSqlClientHttpServer}Vertx SQL Client}} | High-performance database interaction using the Vert.x SQL Client. | {{{https://github.com/eclipse-vertx/vertx-sql-client}Vertx SQL Client}}
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
 
 
@@ -253,13 +253,13 @@ OfficeFloor Migration Guide
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
 || Tutorial                                                    || Description                                               || Covered
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./cloud/cloud-platforms/DeployHttpServer/index.html}Deploy}}    | Package and deploy an OfficeFloor application including Docker containerisation. | Deploy , Docker
+| {{{https://framework.officefloor.net/tutorials/cloud/cloud-platforms/DeployHttpServer/index.html}Deploy}}    | Package and deploy an OfficeFloor application including Docker containerisation. | Deploy , Docker
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./cloud/cloud-platforms/AwsSamHttpServer/index.html}AWS SAM}}   | Deploy as an AWS Serverless Application Model (SAM) function. | {{{https://aws.amazon.com/serverless/}AWS Serverless}}
+| {{{https://github.com/officefloor/OfficeExtras/tree/master/tutorials/cloud/platforms/AwsSamHttpServer}AWS SAM}}   | Deploy as an AWS Serverless Application Model (SAM) function. | {{{https://aws.amazon.com/serverless/}AWS Serverless}}
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./cloud/cloud-platforms/GoogleFunctionHttpServer/index.html}Google Function}} | Deploy as a Google Cloud Function. | {{{https://cloud.google.com/functions}Google Cloud Function}}
+| {{{https://github.com/officefloor/OfficeExtras/tree/master/tutorials/cloud/platforms/GoogleFunctionHttpServer}Google Function}} | Deploy as a Google Cloud Function. | {{{https://cloud.google.com/functions}Google Cloud Function}}
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./cloud/cloud-platforms/AzureWebAppsHttpServer/index.html}Azure Web Apps}} | Deploy to Azure Web Apps. | {{{https://azure.microsoft.com/en-us/products/app-service/web}Azure Web Apps}}
+| {{{https://github.com/officefloor/OfficeExtras/tree/master/tutorials/cloud/platforms/AzureWebAppsHttpServer}Azure Web Apps}} | Deploy to Azure Web Apps. | {{{https://azure.microsoft.com/en-us/products/app-service/web}Azure Web Apps}}
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
 
 
@@ -270,15 +270,15 @@ OfficeFloor Migration Guide
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
 || Tutorial                                                    || Description                                               || Covered
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./cloud/cloud-datastores/DynamoDbHttpServer/index.html}DynamoDB}} | Integrate Amazon DynamoDB as an OfficeFloor managed object. | {{{https://aws.amazon.com/dynamodb/}DynamoDB}}
+| {{{https://github.com/officefloor/OfficeExtras/tree/master/tutorials/cloud/datastores/DynamoDbHttpServer}DynamoDB}} | Integrate Amazon DynamoDB as an OfficeFloor managed object. | {{{https://aws.amazon.com/dynamodb/}DynamoDB}}
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./cloud/cloud-datastores/CosmosDbHttpServer/index.html}Cosmos DB}} | Integrate Azure Cosmos DB (synchronous client) as an OfficeFloor managed object. | {{{https://docs.microsoft.com/azure/cosmos-db}Cosmos DB}}
+| {{{https://github.com/officefloor/OfficeExtras/tree/master/tutorials/cloud/datastores/CosmosDbHttpServer}Cosmos DB}} | Integrate Azure Cosmos DB (synchronous client) as an OfficeFloor managed object. | {{{https://docs.microsoft.com/azure/cosmos-db}Cosmos DB}}
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./cloud/cloud-datastores/CosmosAsyncDbHttpServer/index.html}Async Cosmos DB}} | Integrate Azure Cosmos DB (asynchronous client) as an OfficeFloor managed object. | {{{https://docs.microsoft.com/azure/cosmos-db}Async Cosmos DB}}
+| {{{https://github.com/officefloor/OfficeExtras/tree/master/tutorials/cloud/datastores/CosmosAsyncDbHttpServer}Async Cosmos DB}} | Integrate Azure Cosmos DB (asynchronous client) as an OfficeFloor managed object. | {{{https://docs.microsoft.com/azure/cosmos-db}Async Cosmos DB}}
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./cloud/cloud-datastores/FirestoreHttpServer/index.html}Firestore}} | Integrate Google Cloud Firestore as an OfficeFloor managed object. | {{{https://cloud.google.com/firestore}Firestore}}
+| {{{https://github.com/officefloor/OfficeExtras/tree/master/tutorials/cloud/datastores/FirestoreHttpServer}Firestore}} | Integrate Google Cloud Firestore as an OfficeFloor managed object. | {{{https://cloud.google.com/firestore}Firestore}}
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./cloud/cloud-datastores/ObjectifyHttpServer/index.html}Objectify}} | Integrate Google Cloud Datastore via Objectify as an OfficeFloor managed object. | {{{https://github.com/objectify/objectify/wiki}Objectify}}
+| {{{https://github.com/officefloor/OfficeExtras/tree/master/tutorials/cloud/datastores/ObjectifyHttpServer}Objectify}} | Integrate Google Cloud Datastore via Objectify as an OfficeFloor managed object. | {{{https://github.com/objectify/objectify/wiki}Objectify}}
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
 
 
@@ -320,5 +320,5 @@ OfficeFloor Migration Guide
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
 || Tutorial                                                    || Description                                               || Covered
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+
-| {{{./legacy/HttpServletHttpServer/index.html}Embed in HttpServlet Container}} | Embed WoOF inside an existing HttpServlet container such as Tomcat or Jetty. | Servlet , PaaS / Cloud
+| {{{https://framework.officefloor.net/tutorials/legacy/HttpServletHttpServer/index.html}Embed in HttpServlet Container}} | Embed WoOF inside an existing HttpServlet container such as Tomcat or Jetty. | Servlet , PaaS / Cloud
 *--------------------------------------------------------------+------------------------------------------------------------+------------------------------+

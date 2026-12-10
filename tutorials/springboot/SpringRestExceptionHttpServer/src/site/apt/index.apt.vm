@@ -43,7 +43,7 @@ Exception Handling in OfficeFloor REST YAML Composition
 
   [[4]] <<Spring ControllerAdvice>> lets the exception propagate out of the OfficeFloor composition and be handled by Spring's <<<@RestControllerAdvice>>> / <<<@ExceptionHandler>>> mechanism.  Use this when integrating with an existing Spring application that already has <<<@ControllerAdvice>>> handlers, or when a third-party library registers its own advice.
 
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/springboot/SpringRestExceptionHttpServer}Tutorial Source}}
+  {{{https://github.com/officefloor/OfficeSpring/tree/master/tutorials/springboot/SpringRestExceptionHttpServer}Tutorial Source}}
 
 
 

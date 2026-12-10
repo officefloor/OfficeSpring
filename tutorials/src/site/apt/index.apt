@@ -41,8 +41,12 @@ OfficeFloor Tutorials
   single-purpose functions wired together in YAML.  The third shows where OfficeFloor goes beyond
   Spring MVC, adding capabilities such as thread injection and polyglot procedure logic.
 
-  All tutorials are part of the OfficeFloor continuous builds and their source can be found
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials}here}}.
+  To go further, the {{{./migration.html}Migration Guide}} covers hosting Spring beans, Spring Web MVC
+  and WebFlux, and JEE servlets and JAX-RS within OfficeFloor, and then running natively on the
+  {{{https://framework.officefloor.net/}OfficeFloor framework}}.
+
+  All tutorials are part of the OfficeSpring continuous builds and their source can be found
+  {{{https://github.com/officefloor/OfficeSpring/tree/master/tutorials}here}}.
 
 
 * Spring Boot

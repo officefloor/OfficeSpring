@@ -41,7 +41,7 @@ Spring REST OpenAPI Tutorial
 
    * <<<GET /product/\{id\}>>> — returns a single product by identifier
 
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/springboot/SpringRestOpenApiHttpServer}Tutorial Source}}
+  {{{https://github.com/officefloor/OfficeSpring/tree/master/tutorials/springboot/SpringRestOpenApiHttpServer}Tutorial Source}}
 
 
 

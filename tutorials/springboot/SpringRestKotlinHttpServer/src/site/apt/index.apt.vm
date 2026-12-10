@@ -30,7 +30,7 @@ Kotlin Tutorial
   Boot application.  Because Kotlin compiles to JVM bytecode, Kotlin top-level functions work
   directly as OfficeFloor service procedures alongside Java code.
 
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/springboot/KotlinHttpServer}Tutorial Source}}
+  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/features/polyglot/KotlinHttpServer}Tutorial Source}}
 
 
 

@@ -21,7 +21,7 @@ Related Entities: shared and scoped loads
      different parent is not found.  This is a different function from a global load, and using the wrong
      one is a real bug.
 
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/springboot/SpringRestRelationshipHttpServer}Tutorial Source}}
+  {{{https://github.com/officefloor/OfficeSpring/tree/master/tutorials/springboot/SpringRestRelationshipHttpServer}Tutorial Source}}
 
 
 *The domain

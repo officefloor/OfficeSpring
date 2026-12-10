@@ -34,7 +34,7 @@ Spring REST Getting Started
   <<<pom.xml>>>, write one YAML file, and your endpoint is live.  No controllers, no
   <<<@RequestMapping>>>, no Spring MVC configuration.
 
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/springboot/SpringRestGettingStartedHttpServer}Tutorial Source}}
+  {{{https://github.com/officefloor/OfficeSpring/tree/master/tutorials/springboot/SpringRestGettingStartedHttpServer}Tutorial Source}}
 
 
 
@@ -79,7 +79,7 @@ officefloor/rest/
 
 %{snippet|id=tutorial|file=${basedir}/src/main/java/net/officefloor/tutorial/springrestgettingstarted/GreetingService.java|ignoreDownloadError=false}
 
-  {{{/apidocs/net/officefloor/web/ObjectResponse.html}ObjectResponse\<T\>}} serialises the object to JSON and writes it to the HTTP response.
+  {{{https://framework.officefloor.net/apidocs/net/officefloor/web/ObjectResponse.html}ObjectResponse\<T\>}} serialises the object to JSON and writes it to the HTTP response.
   No <<<@ResponseBody>>> or <<<@RestController>>> is needed.
 
 %{snippet|id=tutorial|file=${basedir}/src/main/java/net/officefloor/tutorial/springrestgettingstarted/GreetingResponse.java|ignoreDownloadError=false}

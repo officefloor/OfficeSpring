@@ -20,7 +20,7 @@ Problem Detail Error Responses
   internal detail.  Registering them at office level means every endpoint gets the same error contract
   with no per-endpoint wiring.
 
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/springboot/SpringRestProblemDetailHttpServer}Tutorial Source}}
+  {{{https://github.com/officefloor/OfficeSpring/tree/master/tutorials/springboot/SpringRestProblemDetailHttpServer}Tutorial Source}}
 
 
 *Problem Detail

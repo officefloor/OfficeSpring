@@ -37,7 +37,7 @@ Spring REST Qualifier Tutorial
   The tutorial defines two <<<Greeter>>> implementations — one formal, one casual — and exposes
   each at its own endpoint.
 
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/springboot/SpringRestQualifierHttpServer}Tutorial Source}}
+  {{{https://github.com/officefloor/OfficeSpring/tree/master/tutorials/springboot/SpringRestQualifierHttpServer}Tutorial Source}}
 
 
 

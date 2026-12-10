@@ -33,7 +33,7 @@ Variable Tutorial
   A variable set in one function is available for injection into any downstream function, allowing
   pipelines to be composed from independent classes that know nothing of each other.
 
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/springboot/VariableHttpServer}Tutorial Source}}
+  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/native/core/VariableHttpServer}Tutorial Source}}
 
 
 
@@ -58,16 +58,16 @@ Variable Tutorial
   Variables are created by reflectively interrogating the method parameters.  Because many variables
   may share the same type, qualifiers distinguish them — much like naming a variable.
 
-  The {{{/apidocs/net/officefloor/plugin/clazz/Qualifier.html}@Qualifier}} meta-annotation is the
+  The {{{https://framework.officefloor.net/apidocs/net/officefloor/plugin/clazz/Qualifier.html}@Qualifier}} meta-annotation is the
   recommended approach.  The qualifier used in this tutorial is:
 
 %{snippet|id=tutorial|file=${basedir}/src/main/java/net/officefloor/tutorial/variablehttpserver/Description.java|ignoreDownloadError=false}
 
-  Prefer {{{/apidocs/net/officefloor/plugin/variable/Out.html}Out\<T\>}} to set a variable.
+  Prefer {{{https://framework.officefloor.net/apidocs/net/officefloor/plugin/variable/Out.html}Out\<T\>}} to set a variable.
   This allows the compiler to reason about out/in combinations and catch uninitialised variables.
 
   When a function must both read and write the same variable, use
-  {{{/apidocs/net/officefloor/plugin/variable/Var.html}Var\<T\>}}.  Use this sparingly as it
+  {{{https://framework.officefloor.net/apidocs/net/officefloor/plugin/variable/Var.html}Var\<T\>}}.  Use this sparingly as it
   reduces the ability to statically reason about flow composition.
 
 %{snippet|id=tutorial|file=${basedir}/src/main/java/net/officefloor/tutorial/variablehttpserver/VarLogic.java|ignoreDownloadError=false}
@@ -80,14 +80,14 @@ Variable Tutorial
 
 %{snippet|id=tutorial|file=${basedir}/src/main/java/net/officefloor/tutorial/variablehttpserver/ValLogic.java|ignoreDownloadError=false}
 
-  {{{/apidocs/net/officefloor/plugin/variable/Val.html}@Val}} annotates a parameter to receive
+  {{{https://framework.officefloor.net/apidocs/net/officefloor/plugin/variable/Val.html}@Val}} annotates a parameter to receive
   the current value of a variable.  It distinguishes the variable from other injected objects such
   as <<<ObjectResponse>>>.
 
   The preferred combination is <<<Out\<T\>>>> upstream with <<<@Val>>> downstream — readable and
   avoids importing extra framework types at the read site.
 
-  For symmetry there is also {{{/apidocs/net/officefloor/plugin/variable/In.html}In\<T\>}}:
+  For symmetry there is also {{{https://framework.officefloor.net/apidocs/net/officefloor/plugin/variable/In.html}In\<T\>}}:
 
 %{snippet|id=tutorial|file=${basedir}/src/main/java/net/officefloor/tutorial/variablehttpserver/InLogic.java|ignoreDownloadError=false}
 

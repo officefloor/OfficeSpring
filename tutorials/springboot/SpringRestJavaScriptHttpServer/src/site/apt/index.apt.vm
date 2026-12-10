@@ -37,7 +37,7 @@ JavaScript Tutorial
 
 %{snippet|file=${basedir}/src/main/resources/officefloor/rest/index.GET.yml|ignoreDownloadError=false}
 
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/springboot/SpringRestJavaScriptHttpServer}Tutorial Source}}
+  {{{https://github.com/officefloor/OfficeSpring/tree/master/tutorials/springboot/SpringRestJavaScriptHttpServer}Tutorial Source}}
 
 
 
@@ -75,7 +75,7 @@ JavaScript Tutorial
   The <<<officefloor>>> meta-data array tells OfficeFloor the type of each function parameter.
   <<<param>>> means the value is passed from the previous step's return value rather than from
   a managed object source.  For further parameter options see the JavaScript
-  {{{https://github.com/officefloor/OfficeFloor/blob/master/officefloor/polyglot/script/officejavascript/src/test/resources/javascript/Functions.js}polyglot tests}}.
+  {{{https://github.com/officefloor/OfficeFloor/blob/master/polyglot/script/officejavascript/src/test/resources/javascript/Functions.js}polyglot tests}}.
 
 
 

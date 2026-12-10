@@ -39,7 +39,7 @@ Spring HTTP Server Tutorial
    * Spring beans are injected into your service methods as plain parameters
 
   This tutorial shows how to <<flip the container>>: OfficeFloor becomes the host and Spring becomes
-  a {{{/apidocs/net/officefloor/compile/spi/supplier/source/SupplierSource.html}SupplierSource}} —
+  a {{{https://framework.officefloor.net/apidocs/net/officefloor/compile/spi/supplier/source/SupplierSource.html}SupplierSource}} —
   a provider of dependency-injected objects.  Your YAML REST files, your service classes, and your
   Spring beans all carry over unchanged.  Only the startup wiring changes.
 
@@ -48,7 +48,7 @@ Spring HTTP Server Tutorial
 
 [./images/SpringHttpServer-screenshot.png] SpringHttpServer screen shot.
 
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/spring_officefloor/SpringHttpServer}Tutorial Source}}
+  {{{https://github.com/officefloor/OfficeSpring/tree/master/tutorials/spring_officefloor/SpringHttpServer}Tutorial Source}}
 
 
 
@@ -58,13 +58,13 @@ Spring HTTP Server Tutorial
 
   However, Spring is still primarily only a Dependency Injection engine.  It does not provide Continuation Injection nor Thread Injection for modeling functionality and execution of your applications.
 
-  Therefore, rather than re-invent the wheel for these great APIs, OfficeFloor enables integrating Spring in as a {{{/apidocs/net/officefloor/compile/spi/supplier/source/SupplierSource.html}SupplierSource}} (supplier of objects for dependency injection).
+  Therefore, rather than re-invent the wheel for these great APIs, OfficeFloor enables integrating Spring in as a {{{https://framework.officefloor.net/apidocs/net/officefloor/compile/spi/supplier/source/SupplierSource.html}SupplierSource}} (supplier of objects for dependency injection).
 
 
 
 *Supplier
 
-  Similar to suppliers providing items to a business, a {{{/apidocs/net/officefloor/compile/spi/supplier/source/SupplierSource.html}SupplierSource}} supplies objects to OfficeFloor dependency injection.  This is a convenient means for Dependency Injection frameworks, such as Spring, to provide their objects to OfficeFloor.
+  Similar to suppliers providing items to a business, a {{{https://framework.officefloor.net/apidocs/net/officefloor/compile/spi/supplier/source/SupplierSource.html}SupplierSource}} supplies objects to OfficeFloor dependency injection.  This is a convenient means for Dependency Injection frameworks, such as Spring, to provide their objects to OfficeFloor.
 
   The Spring supplier is configured via <<<officefloor/suppliers/Spring.yml>>>:
 
@@ -94,17 +94,17 @@ Spring HTTP Server Tutorial
 
 *Spring depending on OfficeFloor
 
-  In the previous section, the Spring bean required a dependency to be injected.  This dependency is provided by an OfficeFloor {{{/apidocs/net/officefloor/frame/api/managedobject/source/ManagedObjectSource.html}ManagedObjectSource}}.  This enables:
+  In the previous section, the Spring bean required a dependency to be injected.  This dependency is provided by an OfficeFloor {{{https://framework.officefloor.net/apidocs/net/officefloor/frame/api/managedobject/source/ManagedObjectSource.html}ManagedObjectSource}}.  This enables:
 
     * OfficeFloor to depend on Spring beans
 
-    * Spring beans to depend on the richer OfficeFloor {{{/apidocs/net/officefloor/frame/api/managedobject/source/ManagedObjectSource.html}ManagedObjectSource}} instances
+    * Spring beans to depend on the richer OfficeFloor {{{https://framework.officefloor.net/apidocs/net/officefloor/frame/api/managedobject/source/ManagedObjectSource.html}ManagedObjectSource}} instances
 
   Looking at the Spring Boot configuration class again:
 
 %{snippet|id=tutorial|file=${basedir}/src/main/java/net/officefloor/tutorial/springhttpserver/SpringBootConfiguration.java|ignoreDownloadError=false}
 
-  The dependency is provided from the {{{/apidocs/net/officefloor/spring/SpringSupplierSource.html}SpringSupplierSource}}.  This enables Spring factory methods to create beans from {{{/apidocs/net/officefloor/frame/api/managedobject/source/ManagedObjectSource.html}ManagedObjectSource}} instances within OfficeFloor.
+  The dependency is provided from the {{{/apidocs/net/officefloor/spring/SpringSupplierSource.html}SpringSupplierSource}}.  This enables Spring factory methods to create beans from {{{https://framework.officefloor.net/apidocs/net/officefloor/frame/api/managedobject/source/ManagedObjectSource.html}ManagedObjectSource}} instances within OfficeFloor.
 
   From the object configuration above, this resolves to the following:
 
@@ -114,7 +114,7 @@ Spring HTTP Server Tutorial
 
 %{snippet|id=tutorial|file=${basedir}/src/main/java/net/officefloor/tutorial/springhttpserver/Other.java|ignoreDownloadError=false}
 
-  Typically, Spring depending on OfficeFloor objects should be used sparingly.  In most cases, dependency should be single direction of OfficeFloor depending on Spring beans.  However, the above reverse in dependency direction is available for more complex situations (e.g. staged migration of Spring beans into {{{/apidocs/net/officefloor/frame/api/managedobject/source/ManagedObjectSource.html}ManagedObjectSource}} instances to avoid <big bang> changes).
+  Typically, Spring depending on OfficeFloor objects should be used sparingly.  In most cases, dependency should be single direction of OfficeFloor depending on Spring beans.  However, the above reverse in dependency direction is available for more complex situations (e.g. staged migration of Spring beans into {{{https://framework.officefloor.net/apidocs/net/officefloor/frame/api/managedobject/source/ManagedObjectSource.html}ManagedObjectSource}} instances to avoid <big bang> changes).
 
 
 

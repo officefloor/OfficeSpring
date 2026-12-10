@@ -45,7 +45,7 @@ Thread Injection in OfficeFloor
   The tutorial exposes a single <<<GET /thread>>> endpoint with two composed steps.  The response
   records which thread executed each step so you can see them differ.
 
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/springboot/SpringRestTeamHttpServer}Tutorial Source}}
+  {{{https://github.com/officefloor/OfficeSpring/tree/master/tutorials/springboot/SpringRestTeamHttpServer}Tutorial Source}}
 
 
 

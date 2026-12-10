@@ -40,7 +40,7 @@ Spring REST Servlet Tutorial
   This is useful when low-level HTTP access is needed: reading raw headers, working with binary
   streams, or writing directly to the response output stream.
 
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/springboot/SpringRestServletHttpServer}Tutorial Source}}
+  {{{https://github.com/officefloor/OfficeSpring/tree/master/tutorials/springboot/SpringRestServletHttpServer}Tutorial Source}}
 
 
 

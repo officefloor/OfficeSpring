@@ -70,7 +70,7 @@ Spring Security Integration Tutorial
 
    * <<<GET /security/rolesallowed>>> — <<<ADMIN>>> role enforced by <<<@RolesAllowed>>>
 
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/springboot/SpringRestSecurityHttpServer}Tutorial Source}}
+  {{{https://github.com/officefloor/OfficeSpring/tree/master/tutorials/springboot/SpringRestSecurityHttpServer}Tutorial Source}}
 
 
 

@@ -1,19 +1,19 @@
 
- [![Website](https://img.shields.io/website-up-down-green-red/http/officefloor.net.svg?label=http://officefloor.net)](http://officefloor.net)
+ [![Website](https://img.shields.io/website-up-down-green-red/https/spring.officefloor.net.svg?label=https://spring.officefloor.net)](https://spring.officefloor.net)
 
- ![Continuous Integration](https://github.com/officefloor/OfficeFloor/workflows/Continuous%20Integration/badge.svg)
- [![codecov](https://codecov.io/gh/officefloor/OfficeFloor/branch/master/graph/badge.svg)](https://codecov.io/gh/officefloor/OfficeFloor)
+ ![Continuous Integration](https://github.com/officefloor/OfficeSpring/workflows/Continuous%20Integration/badge.svg)
+ [![codecov](https://codecov.io/gh/officefloor/OfficeSpring/branch/master/graph/badge.svg)](https://codecov.io/gh/officefloor/OfficeSpring)
 
- [![Maven Central](https://img.shields.io/maven-central/v/net.officefloor/officefloor.svg)](https://search.maven.org/search?q=a:officefloor)
- ![GitHub](https://img.shields.io/github/license/officefloor/OfficeFloor)
+ [![Maven Central](https://img.shields.io/maven-central/v/net.officefloor.springboot/officefloor-rest-spring-boot-4-starter.svg)](https://search.maven.org/search?q=g:net.officefloor.springboot)
+ ![GitHub](https://img.shields.io/github/license/officefloor/OfficeSpring)
 
-# OfficeFloor
+# OfficeSpring
 
 **Let AI add feature after feature, and your code stays tidy. Explicit Function Injection for Spring Boot REST.**
 
-OfficeFloor is a Spring Boot add-on. Here is the problem it solves. Let an AI keep adding features to a normal codebase and it slowly erodes into a tangle. OfficeFloor stops that. Each endpoint is one YAML file that lists its steps in order. Each step is one small Java class. Adding a feature means adding a step. The AI gets one obvious place to put new code, and the rest stays put. Your Spring beans, security, and persistence carry on exactly as before.
+OfficeSpring brings OfficeFloor to Spring Boot as an add-on. Here is the problem it solves. Let an AI keep adding features to a normal codebase and it slowly erodes into a tangle. OfficeFloor stops that. Each endpoint is one YAML file that lists its steps in order. Each step is one small Java class. Adding a feature means adding a step. The AI gets one obvious place to put new code, and the rest stays put. Your Spring beans, security, and persistence carry on exactly as before.
 
-More information and tutorials at [http://officefloor.net](http://officefloor.net)
+More information and tutorials at [https://spring.officefloor.net](https://spring.officefloor.net)
 
 
 ## How AI erodes a Spring controller
@@ -82,6 +82,20 @@ The underlying paradigm behind OfficeFloor separates three concerns that most fr
 Explicit YAML orchestration is the practical expression of Continuation Injection applied to REST endpoints. Read more in the paper [OfficeFloor: using office patterns to improve software design](http://doi.acm.org/10.1145/2739011.2739013) or the [introductory blog post](https://sagenschneider.blogspot.com/2019/02/inversion-of-coupling-control.html).
 
 
+## What is in this repository
+
+* **Spring Boot starters**: `officefloor-rest-spring-boot-4-starter` and
+  `officefloor-rest-spring-boot-3-starter`, adding YAML endpoints to a Spring Boot application.
+* **Spring in OfficeFloor**: Spring beans as OfficeFloor managed objects, Spring Web MVC and
+  WebFlux within OfficeFloor, Spring Data and the Spring WebClient.
+* **JEE**: hosting servlets, WAR files and JAX-RS within OfficeFloor, as steps towards native
+  OfficeFloor.
+
+The framework itself is [OfficeFloor](https://github.com/officefloor/OfficeFloor)
+([website](https://framework.officefloor.net)). OfficeSpring depends only on OfficeFloor and is
+released with the same version.
+
+
 ## Documentation
 
 - [Getting started](docs/getting-started.md): one dependency and one YAML file, from zero to a running endpoint.
@@ -89,4 +103,5 @@ Explicit YAML orchestration is the practical expression of Continuation Injectio
 - [`@RestController` vs OfficeFloor YAML](docs/comparison.md): the same endpoint written both ways, how the directory layout indexes URL to code, and how the YAML makes an endpoint's flow explicit.
 - [YAML endpoint configuration](docs/yaml-endpoint-configuration.md): full reference for the endpoint file (naming, steps, `next:`/`outputs:`, escalations, governance).
 - [Spring integration](docs/spring-integration.md): how handler classes use Spring beans, MVC annotations, security, persistence, and actuator.
-- [Tutorials](docs/tutorials.md): categorised, runnable examples. The full narrated series is at [officefloor.net/tutorials](http://officefloor.net/tutorials/index.html).
+- [Migration guide](https://spring.officefloor.net/tutorials/migration.html): hosting Spring and JEE within OfficeFloor, then running natively on the OfficeFloor framework.
+- [Tutorials](docs/tutorials.md): categorised, runnable examples. The full narrated series is at [spring.officefloor.net/tutorials](https://spring.officefloor.net/tutorials/index.html).

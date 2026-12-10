@@ -30,7 +30,7 @@ Spring Boot 3 REST HTTP Server Tutorial
   a JAR compiled and validated against that exact runtime.  This tutorial demonstrates how to add
   OfficeFloor REST to an <<existing Spring Boot 3 application>> by declaring the correct starter.
 
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/springboot/SpringRestSpringBoot3HttpServer}Tutorial Source}}
+  {{{https://github.com/officefloor/OfficeSpring/tree/master/tutorials/springboot/SpringRestSpringBoot3HttpServer}Tutorial Source}}
 
 
 

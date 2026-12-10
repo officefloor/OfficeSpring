@@ -34,19 +34,19 @@ Managed Objects in OfficeFloor
   management inside the OfficeFloor runtime.
 
   The primary value of managed objects is the ability to implement
-  {{{/apidocs/net/officefloor/frame/api/managedobject/source/ManagedObjectSource.html}ManagedObjectSource}},
+  {{{https://framework.officefloor.net/apidocs/net/officefloor/frame/api/managedobject/source/ManagedObjectSource.html}ManagedObjectSource}},
   which makes the object an <<active participant>> in OfficeFloor's execution model.
   While a Spring bean is always a passive, ready-made value, a
-  {{{/apidocs/net/officefloor/frame/api/managedobject/source/ManagedObjectSource.html}ManagedObjectSource}}
+  {{{https://framework.officefloor.net/apidocs/net/officefloor/frame/api/managedobject/source/ManagedObjectSource.html}ManagedObjectSource}}
   can:
 
    * <<Declare flows>> — named outputs that OfficeFloor wires to downstream functions in
      the YAML pipeline.  The source triggers them via
-     {{{/apidocs/net/officefloor/frame/api/managedobject/source/ManagedObjectExecuteContext.html}ManagedObjectExecuteContext}},
+     {{{https://framework.officefloor.net/apidocs/net/officefloor/frame/api/managedobject/source/ManagedObjectExecuteContext.html}ManagedObjectExecuteContext}},
      passing a typed argument and an optional completion callback.
 
    * <<Signal asynchronous completion>> — use
-     {{{/apidocs/net/officefloor/frame/api/managedobject/source/ManagedObjectUser.html}ManagedObjectUser.setManagedObject()}}
+     {{{https://framework.officefloor.net/apidocs/net/officefloor/frame/api/managedobject/source/ManagedObjectUser.html}ManagedObjectUser.setManagedObject()}}
      to hand the constructed object back to OfficeFloor asynchronously.  The function
      pipeline pauses without blocking any thread and resumes the moment the object is ready.
 
@@ -57,12 +57,12 @@ Managed Objects in OfficeFloor
      or register listeners when the application starts.
 
   The tutorial shows two endpoints: one using the
-  {{{/apidocs/net/officefloor/plugin/managedobject/clazz/ClassManagedObjectSource.html}ClassManagedObjectSource}}
+  {{{https://framework.officefloor.net/apidocs/net/officefloor/plugin/managedobject/clazz/ClassManagedObjectSource.html}ClassManagedObjectSource}}
   shorthand (via <<<class:>>> in YAML) for a plain POJO, and one using a custom
-  {{{/apidocs/net/officefloor/frame/api/managedobject/source/impl/AbstractManagedObjectSource.html}AbstractManagedObjectSource}}
+  {{{https://framework.officefloor.net/apidocs/net/officefloor/frame/api/managedobject/source/impl/AbstractManagedObjectSource.html}AbstractManagedObjectSource}}
   (via <<<source:>>> in YAML) that declares a flow output.
 
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/springboot/SpringRestManagedObjectHttpServer}Tutorial Source}}
+  {{{https://github.com/officefloor/OfficeSpring/tree/master/tutorials/springboot/SpringRestManagedObjectHttpServer}Tutorial Source}}
 
 
 
@@ -101,7 +101,7 @@ Managed Objects in OfficeFloor
 *Example 1 — <<<class:>>> (ClassManagedObjectSource)
 
   The <<<class:>>> YAML shorthand delegates to
-  {{{/apidocs/net/officefloor/plugin/managedobject/clazz/ClassManagedObjectSource.html}ClassManagedObjectSource}},
+  {{{https://framework.officefloor.net/apidocs/net/officefloor/plugin/managedobject/clazz/ClassManagedObjectSource.html}ClassManagedObjectSource}},
   which instantiates the named class with its default constructor.  This is the right choice
   for a plain POJO that needs no flows or asynchronous behaviour.
 
@@ -152,9 +152,9 @@ Managed Objects in OfficeFloor
 *Example 2 — <<<source:>>> (custom AbstractManagedObjectSource)
 
   When a managed object needs to declare flows or perform asynchronous setup, implement
-  {{{/apidocs/net/officefloor/frame/api/managedobject/source/impl/AbstractManagedObjectSource.html}AbstractManagedObjectSource}}
+  {{{https://framework.officefloor.net/apidocs/net/officefloor/frame/api/managedobject/source/impl/AbstractManagedObjectSource.html}AbstractManagedObjectSource}}
   directly and reference the class via <<<source:>>> in the YAML.
-  {{{/apidocs/net/officefloor/frame/api/build/None.html}None}} is used as the type
+  {{{https://framework.officefloor.net/apidocs/net/officefloor/frame/api/build/None.html}None}} is used as the type
   parameter for the dependency keys when the source has no dependencies.
 
 
@@ -166,24 +166,24 @@ Managed Objects in OfficeFloor
 **The ManagedObjectSource
 
   <<<SessionIdSource>>> extends
-  {{{/apidocs/net/officefloor/frame/api/managedobject/source/impl/AbstractManagedObjectSource.html}AbstractManagedObjectSource}}
-  with {{{/apidocs/net/officefloor/frame/api/build/None.html}None}} for dependencies (no
+  {{{https://framework.officefloor.net/apidocs/net/officefloor/frame/api/managedobject/source/impl/AbstractManagedObjectSource.html}AbstractManagedObjectSource}}
+  with {{{https://framework.officefloor.net/apidocs/net/officefloor/frame/api/build/None.html}None}} for dependencies (no
   other objects required) and <<<Flows>>> for the one declared output:
 
 %{snippet|id=tutorial|file=${basedir}/src/main/java/net/officefloor/tutorial/springrestmanagedobject/SessionIdSource.java|ignoreDownloadError=false}
 
   OfficeFloor requires every flow declared via <<<context.addFlow()>>> to be wired to a
   handler in the YAML.  A source triggers the flow at runtime via
-  {{{/apidocs/net/officefloor/frame/api/managedobject/source/ManagedObjectExecuteContext.html}ManagedObjectExecuteContext.invokeStartupProcess()}}
+  {{{https://framework.officefloor.net/apidocs/net/officefloor/frame/api/managedobject/source/ManagedObjectExecuteContext.html}ManagedObjectExecuteContext.invokeStartupProcess()}}
   (on application start) or via
-  {{{/apidocs/net/officefloor/frame/api/managedobject/source/ManagedObjectUser.html}ManagedObjectUser.setManagedObject()}}
+  {{{https://framework.officefloor.net/apidocs/net/officefloor/frame/api/managedobject/source/ManagedObjectUser.html}ManagedObjectUser.setManagedObject()}}
   for per-request asynchronous completion.
 
 
 **The flow handler
 
   <<<SessionLogService>>> is wired to the <<<LOG>>> flow.  The
-  {{{/apidocs/net/officefloor/plugin/section/clazz/Parameter.html}@Parameter}} annotation
+  {{{https://framework.officefloor.net/apidocs/net/officefloor/plugin/section/clazz/Parameter.html}@Parameter}} annotation
   receives the typed argument the source passes when it triggers the flow:
 
 %{snippet|id=tutorial|file=${basedir}/src/main/java/net/officefloor/tutorial/springrestmanagedobject/SessionLogService.java|ignoreDownloadError=false}
@@ -227,21 +227,21 @@ Managed Objects in OfficeFloor
   After completing this tutorial you can:
 
    * Understand that the primary value of
-     {{{/apidocs/net/officefloor/frame/api/managedobject/source/ManagedObjectSource.html}ManagedObjectSource}}
+     {{{https://framework.officefloor.net/apidocs/net/officefloor/frame/api/managedobject/source/ManagedObjectSource.html}ManagedObjectSource}}
      is enabling flows and asynchronous completion managed by the OfficeFloor framework
 
    * Use the <<<class:>>> shorthand (backed by
-     {{{/apidocs/net/officefloor/plugin/managedobject/clazz/ClassManagedObjectSource.html}ClassManagedObjectSource}})
+     {{{https://framework.officefloor.net/apidocs/net/officefloor/plugin/managedobject/clazz/ClassManagedObjectSource.html}ClassManagedObjectSource}})
      for plain POJOs that need no flows
 
    * Extend
-     {{{/apidocs/net/officefloor/frame/api/managedobject/source/impl/AbstractManagedObjectSource.html}AbstractManagedObjectSource}}
-     with {{{/apidocs/net/officefloor/frame/api/build/None.html}None}} for unused key
+     {{{https://framework.officefloor.net/apidocs/net/officefloor/frame/api/managedobject/source/impl/AbstractManagedObjectSource.html}AbstractManagedObjectSource}}
+     with {{{https://framework.officefloor.net/apidocs/net/officefloor/frame/api/build/None.html}None}} for unused key
      parameters, and declare flow outputs via <<<context.addFlow()>>>
 
    * Wire flows to handler functions in the YAML via <<<outputs:>>> and receive typed
      arguments via
-     {{{/apidocs/net/officefloor/plugin/section/clazz/Parameter.html}@Parameter}}
+     {{{https://framework.officefloor.net/apidocs/net/officefloor/plugin/section/clazz/Parameter.html}@Parameter}}
 
    * Choose <<<PROCESS>>>, <<<THREAD>>>, or <<<FUNCTION>>> scope to match the intended
      lifetime: per-request, per-thread-within-request, or per-function-step

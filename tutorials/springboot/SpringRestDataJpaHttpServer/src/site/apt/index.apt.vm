@@ -53,7 +53,7 @@ Spring REST Data JPA Tutorial
 
   The tutorial exposes a simple article CRUD API backed by an H2 in-memory database.
 
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/springboot/SpringRestDataJpaHttpServer}Tutorial Source}}
+  {{{https://github.com/officefloor/OfficeSpring/tree/master/tutorials/springboot/SpringRestDataJpaHttpServer}Tutorial Source}}
 
 
 

@@ -31,9 +31,9 @@
 SupplierSource in OfficeFloor
 
   The previous tutorial showed how a single
-  {{{/apidocs/net/officefloor/frame/api/managedobject/source/ManagedObjectSource.html}ManagedObjectSource}}
+  {{{https://framework.officefloor.net/apidocs/net/officefloor/frame/api/managedobject/source/ManagedObjectSource.html}ManagedObjectSource}}
   registers one managed object type.  This tutorial introduces
-  {{{/apidocs/net/officefloor/compile/spi/supplier/source/SupplierSource.html}SupplierSource}}:
+  {{{https://framework.officefloor.net/apidocs/net/officefloor/compile/spi/supplier/source/SupplierSource.html}SupplierSource}}:
   a single YAML declaration that registers an entire <<library>> of related managed object
   types from one source.
 
@@ -45,7 +45,7 @@ SupplierSource in OfficeFloor
      reference, coupling unrelated configuration.
 
    * A
-     {{{/apidocs/net/officefloor/compile/spi/supplier/source/SupplierSource.html}SupplierSource}}
+     {{{https://framework.officefloor.net/apidocs/net/officefloor/compile/spi/supplier/source/SupplierSource.html}SupplierSource}}
      <<owns>> the shared state.  It registers all the types that expose that state through
      their own managed object wrappers.  Callers simply inject whichever type they need;
      the supplier ensures they all see the same underlying resource.
@@ -63,12 +63,12 @@ SupplierSource in OfficeFloor
      pool held by the supplier.
 
   The tutorial models an in-memory messaging service.  One
-  {{{/apidocs/net/officefloor/compile/spi/supplier/source/SupplierSource.html}SupplierSource}}
+  {{{https://framework.officefloor.net/apidocs/net/officefloor/compile/spi/supplier/source/SupplierSource.html}SupplierSource}}
   registers both <<<MessagePublisher>>> and <<<MessageSubscriber>>>, both sharing the same
   internal queue.  The tutorial exposes two endpoints: <<<POST /message>>> to publish and
   <<<GET /message>>> to receive.
 
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/springboot/SpringRestSupplierHttpServer}Tutorial Source}}
+  {{{https://github.com/officefloor/OfficeSpring/tree/master/tutorials/springboot/SpringRestSupplierHttpServer}Tutorial Source}}
 
 
 
@@ -88,7 +88,7 @@ SupplierSource in OfficeFloor
 
   <<<MessagePublisher>>> and <<<MessageSubscriber>>> are plain Java classes.  Their
   constructors are package-private: only
-  {{{/apidocs/net/officefloor/compile/spi/supplier/source/SupplierSource.html}SupplierSource}}
+  {{{https://framework.officefloor.net/apidocs/net/officefloor/compile/spi/supplier/source/SupplierSource.html}SupplierSource}}
   should create them, ensuring every instance is backed by the same shared queue.
 
 %{snippet|id=tutorial|file=${basedir}/src/main/java/net/officefloor/tutorial/springrestsupplier/MessagePublisher.java|ignoreDownloadError=false}
@@ -99,18 +99,18 @@ SupplierSource in OfficeFloor
 
 *The SupplierSource — <<<MessagingSupplierSource>>>
 
-  {{{/apidocs/net/officefloor/compile/spi/supplier/source/impl/AbstractSupplierSource.html}AbstractSupplierSource}}
+  {{{https://framework.officefloor.net/apidocs/net/officefloor/compile/spi/supplier/source/impl/AbstractSupplierSource.html}AbstractSupplierSource}}
   is extended and
-  {{{/apidocs/net/officefloor/compile/spi/supplier/source/SupplierSourceContext.html}SupplierSourceContext.addManagedObjectSource()}}
+  {{{https://framework.officefloor.net/apidocs/net/officefloor/compile/spi/supplier/source/SupplierSourceContext.html}SupplierSourceContext.addManagedObjectSource()}}
   is called once per type inside
-  {{{/apidocs/net/officefloor/compile/spi/supplier/source/SupplierSource.html}SupplierSource.supply()}}.
+  {{{https://framework.officefloor.net/apidocs/net/officefloor/compile/spi/supplier/source/SupplierSource.html}SupplierSource.supply()}}.
 
   The shared <<<messageQueue>>> field lives on the supplier instance.  Both inline
-  {{{/apidocs/net/officefloor/frame/api/managedobject/source/impl/AbstractManagedObjectSource.html}AbstractManagedObjectSource}}
+  {{{https://framework.officefloor.net/apidocs/net/officefloor/frame/api/managedobject/source/impl/AbstractManagedObjectSource.html}AbstractManagedObjectSource}}
   implementations capture it via closure, so every <<<MessagePublisher>>> and every
   <<<MessageSubscriber>>> created across all requests write to and read from exactly the
   same deque.
-  {{{/apidocs/net/officefloor/frame/api/build/None.html}None}} is used for both generic
+  {{{https://framework.officefloor.net/apidocs/net/officefloor/frame/api/build/None.html}None}} is used for both generic
   parameters because neither managed object source requires OfficeFloor-managed dependencies
   or declares flow outputs:
 
@@ -125,11 +125,11 @@ SupplierSource in OfficeFloor
 
   Suppliers are declared as YAML files in <<<src/main/resources/officefloor/suppliers/>>>.
   The <<<source>>> field names the
-  {{{/apidocs/net/officefloor/compile/spi/supplier/source/SupplierSource.html}SupplierSource}}
+  {{{https://framework.officefloor.net/apidocs/net/officefloor/compile/spi/supplier/source/SupplierSource.html}SupplierSource}}
   implementation.  An optional <<<properties:>>> map is passed to
-  {{{/apidocs/net/officefloor/compile/spi/supplier/source/SupplierSource.html}SupplierSource.supply()}}
+  {{{https://framework.officefloor.net/apidocs/net/officefloor/compile/spi/supplier/source/SupplierSource.html}SupplierSource.supply()}}
   via the
-  {{{/apidocs/net/officefloor/compile/spi/supplier/source/SupplierSourceContext.html}SupplierSourceContext}}:
+  {{{https://framework.officefloor.net/apidocs/net/officefloor/compile/spi/supplier/source/SupplierSourceContext.html}SupplierSourceContext}}:
 
 %{snippet|file=${basedir}/src/main/resources/officefloor/suppliers/messaging.yml|ignoreDownloadError=false}
 
@@ -202,14 +202,14 @@ SupplierSource in OfficeFloor
   After completing this tutorial you can:
 
    * Understand that
-     {{{/apidocs/net/officefloor/compile/spi/supplier/source/SupplierSource.html}SupplierSource}}
+     {{{https://framework.officefloor.net/apidocs/net/officefloor/compile/spi/supplier/source/SupplierSource.html}SupplierSource}}
      exists to register a <<library of related objects>> from a single YAML declaration,
      with the supplier instance holding any shared state
 
    * Extend
-     {{{/apidocs/net/officefloor/compile/spi/supplier/source/impl/AbstractSupplierSource.html}AbstractSupplierSource}}
+     {{{https://framework.officefloor.net/apidocs/net/officefloor/compile/spi/supplier/source/impl/AbstractSupplierSource.html}AbstractSupplierSource}}
      and call
-     {{{/apidocs/net/officefloor/compile/spi/supplier/source/SupplierSourceContext.html}SupplierSourceContext.addManagedObjectSource()}}
+     {{{https://framework.officefloor.net/apidocs/net/officefloor/compile/spi/supplier/source/SupplierSourceContext.html}SupplierSourceContext.addManagedObjectSource()}}
      once per type inside <<<supply()>>>
 
    * Place a YAML file in <<<officefloor/suppliers/>>> with a <<<source:>>> field to

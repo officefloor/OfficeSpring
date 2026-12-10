@@ -29,7 +29,7 @@ REST CRUD Orchestration
   {{{../SpringRestVariableHttpServer/index.html}variables}}.  A function uses <<<Out>>> to publish a value.  It
   uses <<<@Val>>> to consume one.  So each function declares only the entities it needs.
 
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/springboot/SpringRestCrudHttpServer}Tutorial Source}}
+  {{{https://github.com/officefloor/OfficeSpring/tree/master/tutorials/springboot/SpringRestCrudHttpServer}Tutorial Source}}
 
 
 *The domain

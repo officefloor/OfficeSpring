@@ -48,7 +48,7 @@ Spring REST CORS Tutorial
    * <<Global CORS via CorsConfigurationSource>> — a <<<CorsConfigurationSource>>> bean that
      OfficeFloor's handler interceptor picks up directly for OfficeFloor-managed endpoints
 
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/springboot/SpringRestCorsHttpServer}Tutorial Source}}
+  {{{https://github.com/officefloor/OfficeSpring/tree/master/tutorials/springboot/SpringRestCorsHttpServer}Tutorial Source}}
 
 
 

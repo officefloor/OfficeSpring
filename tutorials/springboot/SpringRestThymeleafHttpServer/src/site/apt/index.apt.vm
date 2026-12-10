@@ -38,7 +38,7 @@ Spring REST Thymeleaf Tutorial
 
   The tutorial shows a single <<<GET /greeting>>> endpoint that renders a personalised HTML page.
 
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/springboot/SpringRestThymeleafHttpServer}Tutorial Source}}
+  {{{https://github.com/officefloor/OfficeSpring/tree/master/tutorials/springboot/SpringRestThymeleafHttpServer}Tutorial Source}}
 
 
 

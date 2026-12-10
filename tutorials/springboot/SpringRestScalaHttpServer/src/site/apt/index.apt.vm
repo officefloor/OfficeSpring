@@ -30,7 +30,7 @@ Scala Tutorial
   Boot application.  Because Scala objects compile to JVM singletons, Scala object methods work
   directly as OfficeFloor service procedures alongside Java code.
 
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/springboot/SpringRestScalaHttpServer}Tutorial Source}}
+  {{{https://github.com/officefloor/OfficeSpring/tree/master/tutorials/springboot/SpringRestScalaHttpServer}Tutorial Source}}
 
 
 

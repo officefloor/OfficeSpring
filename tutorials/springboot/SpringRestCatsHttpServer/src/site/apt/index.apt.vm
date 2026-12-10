@@ -32,7 +32,7 @@ Cats Tutorial
   The application retrieves a message from an H2 database using
   {{{https://tpolecat.github.io/doobie/}doobie}} and returns it in an HTTP response.
 
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/springboot/SpringRestCatsHttpServer}Tutorial Source}}
+  {{{https://github.com/officefloor/OfficeSpring/tree/master/tutorials/springboot/SpringRestCatsHttpServer}Tutorial Source}}
 
 
 

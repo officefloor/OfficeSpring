@@ -20,7 +20,7 @@ Resolving References
 
   This tutorial builds on the {{{../SpringRestCrudHttpServer/index.html}CRUD Orchestration}} pattern.
 
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/springboot/SpringRestResolveHttpServer}Tutorial Source}}
+  {{{https://github.com/officefloor/OfficeSpring/tree/master/tutorials/springboot/SpringRestResolveHttpServer}Tutorial Source}}
 
 
 *The domain

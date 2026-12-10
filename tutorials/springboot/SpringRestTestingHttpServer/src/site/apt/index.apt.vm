@@ -21,7 +21,7 @@ Testing Composed Functions
   This tutorial reuses the update pipeline from the {{{../SpringRestCrudHttpServer/index.html}CRUD
   Orchestration}} tutorial: <<<validate>>>, <<<load>>>, <<<apply>>>, <<<save>>>, <<<respond>>>.
 
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/springboot/SpringRestTestingHttpServer}Tutorial Source}}
+  {{{https://github.com/officefloor/OfficeSpring/tree/master/tutorials/springboot/SpringRestTestingHttpServer}Tutorial Source}}
 
 
 *Unit testing a function
@@ -29,11 +29,11 @@ Testing Composed Functions
   A function takes its inputs as method parameters and its dependencies by injection.  A unit test supplies
   those directly.  Two small helpers from OfficeFloor stand in for the framework pieces:
 
-   * {{{/apidocs/net/officefloor/model/test/variable/MockVar.html}MockVar}} is a variable.  Pass it where a
+   * {{{https://framework.officefloor.net/apidocs/net/officefloor/model/test/variable/MockVar.html}MockVar}} is a variable.  Pass it where a
      function expects an <<<Out>>>, then read what was published with <<<get()>>>.  It ships with the
      OfficeFloor compiler, already on the test classpath.
 
-   * {{{/apidocs/net/officefloor/woof/mock/MockObjectResponse.html}MockObjectResponse}} captures the
+   * {{{https://framework.officefloor.net/apidocs/net/officefloor/woof/mock/MockObjectResponse.html}MockObjectResponse}} captures the
      response.  Pass it where a function expects an <<<ObjectResponse>>>, then read what was sent with
      <<<getObject()>>>.  Add the <<<woof_test>>> dependency for it:
 

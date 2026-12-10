@@ -48,7 +48,7 @@ Function Injection
 
    * <<<save>>> — persists the order using a Spring <<<OrderService>>> and writes the <<<OrderResponse>>>
 
-  {{{https://github.com/officefloor/OfficeFloor/tree/master/tutorials/springboot/SpringRestFunctionHttpServer}Tutorial Source}}
+  {{{https://github.com/officefloor/OfficeSpring/tree/master/tutorials/springboot/SpringRestFunctionHttpServer}Tutorial Source}}
 
 
 
@@ -85,14 +85,14 @@ Function Injection
 
   The <<<validate>>> step is the entry point.  It receives the request body and decides whether to
   proceed or short-circuit.  The conditional branch is expressed as a custom functional interface
-  annotated with {{{/apidocs/net/officefloor/plugin/section/clazz/Flow.html}@Flow}}:
+  annotated with {{{https://framework.officefloor.net/apidocs/net/officefloor/plugin/section/clazz/Flow.html}@Flow}}:
 
 %{snippet|id=tutorial|file=${basedir}/src/main/java/net/officefloor/tutorial/springrestfunction/ValidateOrderLogic.java|ignoreDownloadError=false}
 
   <<<@Flow("valid")>>> tells OfficeFloor that calling <<<validFlow.flow(order)>>> routes execution
   to whatever step is mapped to <<<valid>>> in the YAML — here, <<<price>>>.  The <<<OrderRequest>>>
   passed to <<<flow()>>> is automatically available as a
-  {{{/apidocs/net/officefloor/plugin/section/clazz/Parameter.html}@Parameter}} in the receiving step.
+  {{{https://framework.officefloor.net/apidocs/net/officefloor/plugin/section/clazz/Parameter.html}@Parameter}} in the receiving step.
 
   When the request is invalid, <<<response.send(...)>>> is called directly and the <<<price>>> and
   <<<save>>> steps are never invoked for that request.
