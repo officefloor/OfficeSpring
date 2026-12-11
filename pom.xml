@@ -22,6 +22,8 @@
 	</scm>
 	<properties>
 		<revision>4.1.0</revision>
+		<concurrent-api-version>3.0.3</concurrent-api-version>
+		<spring-version>4.1.0</spring-version>
 	</properties>
 	<modules>
 		<module>spring</module>
@@ -110,9 +112,33 @@
 				<artifactId>officefloor-rest-spring-boot-4-starter</artifactId>
 				<version>${revision}</version>
 			</dependency>
+			<!-- Spring Boot decides the version of anything it manages (imported here, so it takes
+				precedence over the OfficeFloor BOM imported by the parent) -->
+			<dependency>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-dependencies</artifactId>
+				<version>${spring-version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+			<!-- Versions for modules of this repository not managed by Spring Boot -->
+			<dependency>
+				<groupId>jakarta.enterprise.concurrent</groupId>
+				<artifactId>jakarta.enterprise.concurrent-api</artifactId>
+				<version>${concurrent-api-version}</version>
+			</dependency>
 		</dependencies>
 	</dependencyManagement>
 	<build>
+		<pluginManagement>
+			<plugins>
+				<plugin>
+					<groupId>org.springframework.boot</groupId>
+					<artifactId>spring-boot-maven-plugin</artifactId>
+					<version>${spring-version}</version>
+				</plugin>
+			</plugins>
+		</pluginManagement>
 		<plugins>
 			<plugin>
 				<!-- Publish with build configuration (only resolve ${revision}), so is also the BOM -->
