@@ -1,7 +1,7 @@
 package net.officefloor.tutorial.jaxrsapp;
 
+import org.eclipse.jetty.ee11.webapp.WebAppContext;
 import org.eclipse.jetty.server.Server;
-import org.eclipse.jetty.webapp.WebAppContext;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 
@@ -15,7 +15,7 @@ public class JaxRsAppTest extends JaxRsAppIT {
 		// Start the server
 		server = new Server(PORT);
 		WebAppContext context = new WebAppContext();
-		context.setResourceBase("src/main/webapp");
+		context.setBaseResourceAsString("src/main/webapp");
 		server.setHandler(context);
 		server.start();
 	}
