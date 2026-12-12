@@ -10,7 +10,15 @@ updates:
     interval: cron
     cronjob: "0 * * * *"
     timezone: Australia/Perth
-  # Paused (0) until OfficeFloor 4.1.0 is on Maven Central: until then CI fails
-  # on the missing parent pom, so the first update would block the rest.
-  # Set to 1 once it is published.
-  open-pull-requests-limit: 0
+  open-pull-requests-limit: 1
+- package-ecosystem: github-actions
+  directory: "/"
+  schedule:
+    interval: weekly
+    day: monday
+    time: "06:00"
+    timezone: Australia/Perth
+  groups:
+    github-actions:
+      patterns:
+      - "*"
