@@ -13,6 +13,10 @@
 	<packaging>pom</packaging>
 	<name>Spring Boot Tutorials</name>
 	<description>Tutorials for OfficeFloor Spring Boot integration</description>
+	<properties>
+		<!-- Kotlin version managed by spring-boot-dependencies ${spring-version} -->
+		<spring-kotlin-version>2.4.21</spring-kotlin-version>
+	</properties>
 	<dependencyManagement>
 		<dependencies>
 			<!-- All springboot tutorials use Spring Boot 4 (except SpringRestSpringBoot3HttpServer) -->
@@ -60,11 +64,12 @@
 					<artifactId>spring-boot-maven-plugin</artifactId>
 					<version>${spring-version}</version>
 				</plugin>
-				<!-- SB4 requires Kotlin 2.x; root BOM pins kotlin-maven-plugin to 1.9.x -->
+				<!-- Compiler must match the Kotlin that Spring Boot manages (kotlin-stdlib/kotlin-reflect),
+					as older compilers can not read newer Kotlin metadata -->
 				<plugin>
 					<groupId>org.jetbrains.kotlin</groupId>
 					<artifactId>kotlin-maven-plugin</artifactId>
-					<version>${kotlin4-version}</version>
+					<version>${spring-kotlin-version}</version>
 				</plugin>
 			</plugins>
 		</pluginManagement>

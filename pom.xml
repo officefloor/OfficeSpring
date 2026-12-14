@@ -23,7 +23,7 @@
 	<properties>
 		<revision>4.1.0</revision>
 		<concurrent-api-version>3.0.3</concurrent-api-version>
-		<spring-version>4.1.0</spring-version>
+		<spring-version>4.2.0</spring-version>
 	</properties>
 	<modules>
 		<module>spring</module>
