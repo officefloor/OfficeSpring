@@ -82,6 +82,11 @@ The underlying paradigm behind OfficeFloor separates three concerns that most fr
 Explicit YAML orchestration is the practical expression of Continuation Injection applied to REST endpoints. Read more in the paper [OfficeFloor: using office patterns to improve software design](http://doi.acm.org/10.1145/2739011.2739013) or the [introductory blog post](https://sagenschneider.blogspot.com/2019/02/inversion-of-coupling-control.html).
 
 
+## Why
+
+AI is taking over much of the work junior developers once learned on, so fewer of them get the chance to gain experience. AI also brings down what custom software costs to build. [OfficeAssistant](https://github.com/officefloor/OfficeAssistant), built on OfficeFloor, aims to make custom software affordable for small businesses, a market that could rarely pay for it before. A bigger market means more work where junior developers can help small businesses with their IT, and gain experience doing it.
+
+
 ## What is in this repository
 
 * **Spring Boot starters**: `officefloor-rest-spring-boot-4-starter` and
