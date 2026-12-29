@@ -15,7 +15,7 @@
 	<description>Tutorials for OfficeFloor Spring Boot integration</description>
 	<properties>
 		<!-- Kotlin version managed by spring-boot-dependencies ${spring-version} -->
-		<spring-kotlin-version>2.4.21</spring-kotlin-version>
+		<spring-kotlin-version>2.5.0</spring-kotlin-version>
 	</properties>
 	<dependencyManagement>
 		<dependencies>
