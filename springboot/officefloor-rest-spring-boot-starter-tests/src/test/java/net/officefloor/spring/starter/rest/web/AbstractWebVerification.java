@@ -66,6 +66,46 @@ public abstract class AbstractWebVerification extends AbstractMockMvcVerificatio
                 .andExpect(content().string("shortbread"));
     }
 
+    /**
+     * The value of the annotation is an alias for its name, so names the argument whatever the parameter is named.
+     */
+    @Test
+    public void aliasPathVariable() throws Exception {
+        this.mvc.perform(get(this.getPath("/alias/path/VALUE")).accept(MediaType.TEXT_PLAIN))
+                .andExpect(status().isOk())
+                .andExpect(content().string(equalTo("VALUE")));
+    }
+
+    /**
+     * The value of the annotation is an alias for its name, so names the argument whatever the parameter is named.
+     */
+    @Test
+    public void aliasRequestParam() throws Exception {
+        this.mvc.perform(get(this.getPath("/alias/query?name=VALUE")).accept(MediaType.TEXT_PLAIN))
+                .andExpect(status().isOk())
+                .andExpect(content().string(equalTo("VALUE")));
+    }
+
+    /**
+     * The value of the annotation is an alias for its name, so names the argument whatever the parameter is named.
+     */
+    @Test
+    public void aliasRequestHeader() throws Exception {
+        this.mvc.perform(get(this.getPath("/alias/header")).header("header", "VALUE").accept(MediaType.TEXT_PLAIN))
+                .andExpect(status().isOk())
+                .andExpect(content().string(equalTo("VALUE")));
+    }
+
+    /**
+     * The value of the annotation is an alias for its name, so names the argument whatever the parameter is named.
+     */
+    @Test
+    public void aliasCookieValue() throws Exception {
+        this.mvc.perform(get(this.getPath("/alias/cookie")).cookie(new Cookie("biscuit", "VALUE")).accept(MediaType.TEXT_PLAIN))
+                .andExpect(status().isOk())
+                .andExpect(content().string(equalTo("VALUE")));
+    }
+
     @Test
     public void requestBody() throws Exception {
         this.mvc.perform(post(this.getPath("/requestBody")).with(csrf())

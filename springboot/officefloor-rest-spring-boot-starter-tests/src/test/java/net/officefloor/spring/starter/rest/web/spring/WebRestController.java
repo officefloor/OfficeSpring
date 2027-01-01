@@ -76,6 +76,26 @@ public class WebRestController {
         return buscuit;
     }
 
+    @GetMapping("/alias/path/{id}")
+    public String aliasPathVariable(@PathVariable("id") String parameter) {
+        return parameter;
+    }
+
+    @GetMapping("/alias/query")
+    public String aliasRequestParam(@RequestParam("name") String parameter) {
+        return parameter;
+    }
+
+    @GetMapping("/alias/header")
+    public String aliasRequestHeader(@RequestHeader("header") String parameter) {
+        return parameter;
+    }
+
+    @GetMapping("/alias/cookie")
+    public String aliasCookieValue(@CookieValue("biscuit") String parameter) {
+        return parameter;
+    }
+
     @PostMapping("/requestBody")
     public String requestBody(@RequestBody RequestBodyEntity requestBody) {
         return requestBody.getRequest();

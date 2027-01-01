@@ -32,6 +32,7 @@ import net.officefloor.spring.starter.rest.ModelAndViewBridge;
 import net.officefloor.web.build.HttpValueLocation;
 import net.officefloor.web.state.HttpRequestState;
 import org.springframework.core.MethodParameter;
+import org.springframework.core.annotation.SynthesizingMethodParameter;
 import org.springframework.web.method.support.HandlerMethodArgumentResolver;
 import org.springframework.web.servlet.HandlerMapping;
 import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerAdapter;
@@ -127,8 +128,8 @@ public class SpringArgumentManagedObjectSource extends AbstractManagedObjectSour
             });
             request.setAttribute(HandlerMapping.URI_TEMPLATE_VARIABLES_ATTRIBUTE, pathVariables);
 
-            // Create the method parameter
-            MethodParameter methodParameter = new MethodParameter(
+            // Create the method parameter (synthesizing so annotation aliases are honoured, e.g. value for name)
+            MethodParameter methodParameter = new SynthesizingMethodParameter(
                     SpringArgumentManagedObjectSource.this.method, SpringArgumentManagedObjectSource.this.parameterIndex);
 
             // Obtain the model and view bridge
