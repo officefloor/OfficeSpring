@@ -197,8 +197,8 @@ public class ChainJaxRsTest extends OfficeFrameTestCase {
 			response.assertStatus(500);
 			String entity = response.getEntity(null);
 			if (exception != null) {
-				assertTrue("Should have exception in response: " + entity,
-						entity.contains(exception.getName() + ": TEST"));
+				// Details of the exception are not sent
+				assertEquals("Incorrect entity", "{\"error\":\"Internal Server Error\"}", entity);
 			} else {
 				assertEquals("Incorrect entity", message, entity);
 			}

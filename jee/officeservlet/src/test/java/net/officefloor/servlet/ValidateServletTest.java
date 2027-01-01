@@ -196,7 +196,8 @@ public class ValidateServletTest extends OfficeFrameTestCase
 			String entity = EntityUtils.toString(response.getEntity());
 			assertEquals("Should report error status: " + entity, 500, response.getStatusLine().getStatusCode());
 			if (isOfficeFloor) {
-				assertEquals("Invalid cause", "{\"error\":\"" + message + "\"}", entity);
+				// Message of the exception is not sent
+				assertEquals("Invalid error", "{\"error\":\"Internal Server Error\"}", entity);
 			} else {
 				assertTrue("Invalid Tomcat cause: " + entity,
 						entity.contains(exceptionType.getName() + ": " + message));

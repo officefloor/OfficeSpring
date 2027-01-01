@@ -81,7 +81,7 @@ public class WebClientTest extends OfficeFrameTestCase {
 	 */
 	public void testNotPropagateHttpError() throws Exception {
 		this.doWebClientTest(false, "http://localhost:7878/not-found", false, 500,
-				"{\"error\":\"404 Not Found from GET http://localhost:7878/not-found\"}");
+				"{\"error\":\"Internal Server Error\"}");
 	}
 
 	/**

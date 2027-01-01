@@ -157,7 +157,7 @@ public class ServletProcedureTest extends OfficeFrameTestCase {
 	 */
 	public void testException() {
 		this.doServletTest("GET", "/", ExceptionHttpServlet.class, (server) -> server
-				.send(MockHttpServer.mockRequest("/")).assertResponse(500, "{\"error\":\"TEST FAILURE\"}"));
+				.send(MockHttpServer.mockRequest("/")).assertResponse(500, "{\"error\":\"Internal Server Error\"}"));
 	}
 
 	public static class ExceptionHttpServlet extends HttpServlet {
