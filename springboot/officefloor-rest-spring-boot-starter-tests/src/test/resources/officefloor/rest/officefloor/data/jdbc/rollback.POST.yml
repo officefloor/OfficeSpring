@@ -1,0 +1,10 @@
+insert:
+  class: ${data.jdbc.package}.JdbcInsertService
+  method: insert
+  govern: [ transaction ]
+  next: fail
+
+fail:
+  class: ${data.jdbc.package}.JdbcInsertService
+  method: fail
+  govern: [ transaction ]
