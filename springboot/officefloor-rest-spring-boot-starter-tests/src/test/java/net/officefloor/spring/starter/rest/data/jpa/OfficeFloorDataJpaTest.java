@@ -20,10 +20,27 @@
 
 package net.officefloor.spring.starter.rest.data.jpa;
 
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.web.servlet.MockMvc;
+
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
 @AutoConfigureMockMvc
 public class OfficeFloorDataJpaTest extends AbstractDataJpaVerification {
+
+    /**
+     * Ensure global escalation handler may list the transaction governance provided by the starter.
+     */
+    @Test
+    public void globalHandlerWithinTransaction(@Autowired MockMvc mvc) throws Exception {
+        mvc.perform(get("/officefloor/data/jpa/globalHandled"))
+                .andExpect(status().isOk())
+                .andExpect(content().string("Transaction active: true"));
+    }
 }

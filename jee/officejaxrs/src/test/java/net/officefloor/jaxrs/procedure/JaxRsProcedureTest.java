@@ -329,7 +329,7 @@ public class JaxRsProcedureTest {
 	 */
 	@Test
 	public void checkedExeption() throws Exception {
-		this.doJaxRsTest(HttpMethod.GET, "/", JaxRsResource.class, "checkedException", assertThrowable("TEST"));
+		this.doJaxRsTest(HttpMethod.GET, "/", JaxRsResource.class, "checkedException", assertThrowable());
 	}
 
 	/**
@@ -337,7 +337,7 @@ public class JaxRsProcedureTest {
 	 */
 	@Test
 	public void uncheckedExeption() throws Exception {
-		this.doJaxRsTest(HttpMethod.GET, "/", JaxRsResource.class, "uncheckedException", assertThrowable("TEST"));
+		this.doJaxRsTest(HttpMethod.GET, "/", JaxRsResource.class, "uncheckedException", assertThrowable());
 	}
 
 	/**
@@ -345,7 +345,7 @@ public class JaxRsProcedureTest {
 	 */
 	@Test
 	public void asyncException() throws Exception {
-		this.doJaxRsTest(HttpMethod.GET, "/", JaxRsResource.class, "asyncException", assertThrowable("TEST"));
+		this.doJaxRsTest(HttpMethod.GET, "/", JaxRsResource.class, "asyncException", assertThrowable());
 	}
 
 	/**
@@ -353,7 +353,7 @@ public class JaxRsProcedureTest {
 	 */
 	@Test
 	public void asyncThrow() throws Exception {
-		this.doJaxRsTest(HttpMethod.GET, "/", AsyncThrowResource.class, "async", assertThrowable("TEST"));
+		this.doJaxRsTest(HttpMethod.GET, "/", AsyncThrowResource.class, "async", assertThrowable());
 	}
 
 	@Path("/")
@@ -371,15 +371,15 @@ public class JaxRsProcedureTest {
 	}
 
 	/**
-	 * Validates the {@link Exception} thrown/reported.
+	 * Validates the {@link Exception} thrown/reported (without sending its
+	 * message).
 	 * 
-	 * @param message Message.
 	 * @return Validator to confirm {@link Exception} response.
 	 */
-	private static Consumer<MockWoofServer> assertThrowable(String message) {
+	private static Consumer<MockWoofServer> assertThrowable() {
 		return (server) -> {
 			MockHttpResponse response = server.send(MockWoofServer.mockRequest("/"));
-			response.assertResponse(500, "{\"error\":\"" + message + "\"}");
+			response.assertResponse(500, "{\"error\":\"Internal Server Error\"}");
 		};
 	}
 

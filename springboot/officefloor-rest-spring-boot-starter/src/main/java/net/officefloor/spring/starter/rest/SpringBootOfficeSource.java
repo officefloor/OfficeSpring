@@ -177,10 +177,6 @@ public class SpringBootOfficeSource extends AbstractOfficeSource {
                 .addGovernances("officefloor/govern", propertyList)
                 .forEach(composeArchitect::addGovernance);
 
-        // Load global exception handlers from officefloor/escalation/
-        EscalationEmployer.employEscalationArchitect(officeArchitect, composeArchitect, officeSourceContext)
-                .addEscalations("officefloor/escalation", propertyList);
-
         // Undertake Spring Boot extensions
         for (OfficeFloorSpringBootExtension springBootExtension : officeSourceContext.loadOptionalServices(OfficeFloorSpringBootExtensionServiceFactory.class)) {
             springBootExtension.extendSpringBootSupport(new OfficeFloorSpringBootExtensionContext() {
@@ -210,6 +206,11 @@ public class SpringBootOfficeSource extends AbstractOfficeSource {
                 }
             });
         }
+
+        // Load global exception handlers from officefloor/escalation/
+        // (after extensions, so handlers may list governance the extensions provide, such as transaction)
+        EscalationEmployer.employEscalationArchitect(officeArchitect, composeArchitect, officeSourceContext)
+                .addEscalations("officefloor/escalation", propertyList);
 
         // Configure object requests
         webArchitect.addHttpObjectParser(new JacksonHttpObjectParserFactory(this.objectMapper));

@@ -170,7 +170,7 @@ public class FilterProcedureTest extends OfficeFrameTestCase {
 	 */
 	public void testException() {
 		this.doFilterTest("GET", "/", ExceptionHttpFilter.class, (server) -> server
-				.send(MockHttpServer.mockRequest("/")).assertResponse(500, "{\"error\":\"TEST FAILURE\"}"));
+				.send(MockHttpServer.mockRequest("/")).assertResponse(500, "{\"error\":\"Internal Server Error\"}"));
 	}
 
 	public static class ExceptionHttpFilter extends HttpFilter {
