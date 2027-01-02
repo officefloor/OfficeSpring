@@ -3,8 +3,7 @@ name: Continuous Integration
 on:
   push:
     branches: [ master ]
-  pull_request:
-    branches: [ master ]
+  pull_request: # any target branch, so stacked pull requests are also built
 
 env:
   BUILD_MAVEN_VERSION: 3.9.2
@@ -17,7 +16,93 @@ env:
   OFFICEFLOOR_SKIP_FAILED_COSMOS_TESTS: true
 
 jobs:
+
+  # OfficeSpring moves to the latest OfficeFloor, possibly before that version is
+  # released. When it is not yet on Maven Central, build it from the latest
+  # OfficeFloor for the jobs below. No tests are run, as OfficeFloor tests its pull
+  # requests before they are merged.
+  #
+  # This is only for continuous integration. Releasing (release.yml) must always
+  # download OfficeFloor from Maven Central.
+  officefloor:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      build: ${{ steps.central.outputs.build }}
+    steps:
+
+    - name: Checkout
+      uses: actions/checkout@v7
+
+    - name: Check if OfficeFloor is on Maven Central
+      id: central
+      shell: bash
+      run: |
+        VERSION=$(awk '/<parent>/ { parent = 1 } parent && /<version>/ { gsub(/.*<version>|<\/version>.*/, ""); print; exit }' pom.xml)
+        if [[ ! "$VERSION" =~ ^[0-9]+(\.[0-9]+)+ ]]; then
+          echo "::error::Unable to determine the OfficeFloor version from pom.xml (found '$VERSION')"
+          exit 1
+        fi
+        STATUS=$(curl -sSL --retry 5 --retry-all-errors -o /dev/null -w '%{http_code}' \
+          "https://repo.maven.apache.org/maven2/net/officefloor/officefloor/$VERSION/officefloor-$VERSION.pom")
+        case "$STATUS" in
+          200) BUILD=false; echo "::notice::Using OfficeFloor $VERSION from Maven Central" ;;
+          404) BUILD=true; echo "::notice::OfficeFloor $VERSION is not on Maven Central, so building latest OfficeFloor" ;;
+          *) echo "::error::Unable to check Maven Central for OfficeFloor $VERSION (HTTP status $STATUS)"; exit 1 ;;
+        esac
+        echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+        echo "build=$BUILD" >> "$GITHUB_OUTPUT"
+
+    - name: Checkout latest OfficeFloor
+      if: steps.central.outputs.build == 'true'
+      uses: actions/checkout@v7
+      with:
+        repository: officefloor/OfficeFloor
+        path: OfficeFloor
+
+    - name: Set up Maven
+      if: steps.central.outputs.build == 'true'
+      uses: stCarolas/setup-maven@v5.1
+      with:
+        maven-version: ${{ env.BUILD_MAVEN_VERSION }}
+
+    - name: Set up JDK 17
+      if: steps.central.outputs.build == 'true'
+      uses: actions/setup-java@v6
+      with:
+        distribution: temurin
+        java-version: 17
+
+    - name: Restore Maven packages
+      if: steps.central.outputs.build == 'true'
+      uses: actions/cache/restore@v6
+      with:
+        path: ~/.m2/repository
+        key: ${{ runner.os }}-maven-supported-${{ secrets.CACHE_VERSION }}
+
+    - name: Build OfficeFloor (without tests)
+      if: steps.central.outputs.build == 'true'
+      env:
+        VERSION: ${{ steps.central.outputs.version }}
+      run: |
+        bash OfficeFloor/build-local.sh
+        if [ ! -f ~/.m2/repository/net/officefloor/officefloor/"$VERSION"/officefloor-"$VERSION".pom ]; then
+          echo "::error::OfficeFloor $VERSION is neither on Maven Central nor the latest OfficeFloor"
+          exit 1
+        fi
+
+    - name: Share OfficeFloor
+      if: steps.central.outputs.build == 'true'
+      uses: actions/upload-artifact@v7
+      with:
+        name: officefloor-maven-repository
+        path: ~/.m2/repository/net/officefloor
+        if-no-files-found: error
+        retention-days: 1
+
   supported-java:
+    needs: officefloor
     strategy:
       matrix:
         java_version: [ 17 ]
@@ -44,7 +129,14 @@ jobs:
       with:
         path: ~/.m2/repository
         key: ${{ runner.os }}-maven-supported-${{ secrets.CACHE_VERSION }}
-        
+
+    - name: Use built OfficeFloor (as not on Maven Central)
+      if: needs.officefloor.outputs.build == 'true'
+      uses: actions/download-artifact@v8
+      with:
+        name: officefloor-maven-repository
+        path: ~/.m2/repository/net/officefloor
+
     - name: Full test on linux
       if: startsWith(matrix.os, 'ubuntu')
       run: |
@@ -80,6 +172,7 @@ jobs:
 
 
   latest-java:
+    needs: officefloor
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -105,7 +198,14 @@ jobs:
       with:
         path: ~/.m2/repository
         key: ${{ runner.os }}-maven-latest-${{ secrets.CACHE_VERSION }}
-    
+
+    - name: Use built OfficeFloor (as not on Maven Central)
+      if: needs.officefloor.outputs.build == 'true'
+      uses: actions/download-artifact@v8
+      with:
+        name: officefloor-maven-repository
+        path: ~/.m2/repository/net/officefloor
+
     - name: Full test
       run: |
         echo "OFFICEFLOOR_DOCKER_AVAILABLE=true" >> $GITHUB_ENV
