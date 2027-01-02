@@ -41,7 +41,9 @@ source set_java_home.sh
 
 The reactor build is driven from the root [`pom.xml`](pom.xml). It inherits from the published
 OfficeFloor root pom, so the matching OfficeFloor version must be on Maven Central (or installed
-locally). To build and run the full test suite the way CI does (skipping the long-running stress tests):
+locally, by running `build-local.sh` of the latest [OfficeFloor](https://github.com/officefloor/OfficeFloor)).
+CI does the same for pull requests and `master` when the version is not yet on Maven Central.
+Releases always use OfficeFloor from Maven Central. To build and run the full test suite the way CI does (skipping the long-running stress tests):
 
 ```bash
 mvn -V -B -e -DskipStress clean install
