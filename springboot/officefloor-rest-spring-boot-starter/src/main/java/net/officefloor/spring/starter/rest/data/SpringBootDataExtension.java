@@ -24,10 +24,10 @@ import net.officefloor.activity.compose.build.ComposeArchitect;
 import net.officefloor.compile.spi.office.OfficeGovernance;
 import net.officefloor.spring.starter.rest.OfficeFloorSpringBootExtension;
 import net.officefloor.spring.starter.rest.OfficeFloorSpringBootExtensionContext;
-import org.springframework.data.repository.Repository;
+import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.TransactionDefinition;
 
-/** {@link OfficeFloorSpringBootExtension} for Spring Boot Data. */
+/** {@link OfficeFloorSpringBootExtension} for Spring transactions. */
 public class SpringBootDataExtension implements OfficeFloorSpringBootExtension {
 
     /*
@@ -36,6 +36,12 @@ public class SpringBootDataExtension implements OfficeFloorSpringBootExtension {
 
     @Override
     public void extendSpringBootSupport(OfficeFloorSpringBootExtensionContext context) throws Exception {
+
+        // Transactions only available if have transaction manager
+        // (not registering has govern of unavailable transaction fail start up)
+        if (context.getApplicationContext().getBeanNamesForType(PlatformTransactionManager.class).length == 0) {
+            return;
+        }
 
         // Obtain the governance names
         String transactionName = context.getOfficeSourceContext().getProperty("officefloor.transaction.governance.name", "transaction");
@@ -49,11 +55,9 @@ public class SpringBootDataExtension implements OfficeFloorSpringBootExtension {
         OfficeGovernance readOnlyTransaction = context.getOfficeArchitect()
                 .addOfficeGovernance(readOnlyName, new SpringDataTransactionGovernanceSource(new ReadOnlyTransactionDefinition(), context.getApplicationContext()));
 
-        // Only auto-wire governance extensions when Spring Data Repository beans are present.
-        if (!context.getApplicationContext().getBeansOfType(Repository.class).isEmpty()) {
-            transaction.enableAutoWireExtensions();
-            readOnlyTransaction.enableAutoWireExtensions();
-        }
+        // Governs the transaction manager (governance must have a managed object to auto-wire its team)
+        transaction.enableAutoWireExtensions();
+        readOnlyTransaction.enableAutoWireExtensions();
 
         // Make available for governance
         ComposeArchitect compose = context.getComposeArchitect();

@@ -1,0 +1,2 @@
+service:
+  class: ${data.jdbc.package}.JdbcTransactionService

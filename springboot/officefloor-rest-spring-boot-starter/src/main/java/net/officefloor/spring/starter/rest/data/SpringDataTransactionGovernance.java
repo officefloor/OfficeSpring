@@ -23,10 +23,7 @@ package net.officefloor.spring.starter.rest.data;
 import net.officefloor.frame.api.build.None;
 import net.officefloor.frame.api.governance.Governance;
 import net.officefloor.frame.api.governance.GovernanceContext;
-import org.springframework.context.ApplicationContext;
-import org.springframework.data.repository.Repository;
 import org.springframework.transaction.PlatformTransactionManager;
-import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.TransactionStatus;
 
 /**
@@ -34,38 +31,28 @@ import org.springframework.transaction.TransactionStatus;
  * 
  * @author Daniel Sagenschneider
  */
-public class SpringDataTransactionGovernance implements Governance<Repository<?, ?>, None> {
-
-	/**
-	 * {@link TransactionDefinition}.
-	 */
-	private final TransactionDefinition transactionDefinition;
-
-	/**
-	 * {@link ApplicationContext}.
-	 */
-	private final ApplicationContext applicationContext;
+public class SpringDataTransactionGovernance implements Governance<PlatformTransactionManager, None> {
 
 	/**
 	 * {@link PlatformTransactionManager}.
 	 */
-	private PlatformTransactionManager transactionManager = null;
+	private final PlatformTransactionManager transactionManager;
 
 	/**
-	 * {@link TransactionStatus}.
+	 * {@link TransactionStatus} of the started transaction.
 	 */
-	private TransactionStatus transaction = null;
+	private final TransactionStatus transaction;
 
 	/**
 	 * Instantiate.
 	 *
-	 * @param transactionDefinition {@link TransactionDefinition}.
-	 * @param applicationContext {@link ApplicationContext}.
+	 * @param transactionManager {@link PlatformTransactionManager}.
+	 * @param transaction        {@link TransactionStatus} of the started transaction.
 	 */
-	public SpringDataTransactionGovernance(TransactionDefinition transactionDefinition,
-										   ApplicationContext applicationContext) {
-		this.transactionDefinition = transactionDefinition;
-		this.applicationContext = applicationContext;
+	public SpringDataTransactionGovernance(PlatformTransactionManager transactionManager,
+										   TransactionStatus transaction) {
+		this.transactionManager = transactionManager;
+		this.transaction = transaction;
 	}
 
 	/*
@@ -73,40 +60,19 @@ public class SpringDataTransactionGovernance implements Governance<Repository<?,
 	 */
 
 	@Override
-	public void governManagedObject(Repository<?, ?> repository, GovernanceContext<None> context)
+	public void governManagedObject(PlatformTransactionManager managedObject, GovernanceContext<None> context)
 			throws Throwable {
-
-		// Start the transaction (on first repository)
-		if (this.transactionManager == null) {
-			this.transactionManager = applicationContext.getBeanProvider(PlatformTransactionManager.class).getObject();
-			this.transaction = this.transactionManager.getTransaction(this.transactionDefinition);
-		}
+		// Transaction already started, so nothing further required
 	}
 
 	@Override
 	public void enforceGovernance(GovernanceContext<None> context) throws Throwable {
-
-		// Commit the possible transaction
-		if (this.transactionManager != null) {
-			this.transactionManager.commit(this.transaction);
-		}
-
-		// Clear for possible further governance
-		this.transactionManager = null;
-		this.transaction = null;
+		this.transactionManager.commit(this.transaction);
 	}
 
 	@Override
 	public void disregardGovernance(GovernanceContext<None> context) throws Throwable {
-
-		// Rollback the possible transaction
-		if (this.transactionManager != null) {
-			this.transactionManager.rollback(this.transaction);
-		}
-
-		// Clear for possible further governance
-		this.transactionManager = null;
-		this.transaction = null;
+		this.transactionManager.rollback(this.transaction);
 	}
 
 }

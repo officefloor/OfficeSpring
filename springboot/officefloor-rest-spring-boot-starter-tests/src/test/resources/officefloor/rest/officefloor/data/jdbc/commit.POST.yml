@@ -1,0 +1,10 @@
+insert:
+  class: ${data.jdbc.package}.JdbcInsertService
+  method: insert
+  govern: [ transaction ]
+  next: respond
+
+respond:
+  class: ${data.jdbc.package}.JdbcInsertService
+  method: respond
+  govern: [ transaction ]

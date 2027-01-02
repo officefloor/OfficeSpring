@@ -1,0 +1,3 @@
+service:
+  class: ${data.jdbc.package}.JdbcTransactionService
+  govern: [ readonly-transaction ]

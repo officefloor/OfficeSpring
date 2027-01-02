@@ -22,12 +22,13 @@ package net.officefloor.spring.starter.rest.data;
 
 import net.officefloor.spring.starter.rest.AbstractExtraSpringBootExtensionServiceFactory;
 
-/** {@link AbstractExtraSpringBootExtensionServiceFactory} for Spring Boot Data. */
+/** {@link AbstractExtraSpringBootExtensionServiceFactory} for Spring transactions. */
 public class SpringBootDataExtensionServiceFactory extends AbstractExtraSpringBootExtensionServiceFactory {
 
     @Override
     public String getExtraKeyClassName() {
-        return "org.springframework.data.repository.Repository";
+        // Transactions do not require Spring Data (e.g. may be just JDBC)
+        return "org.springframework.transaction.PlatformTransactionManager";
     }
 
     @Override

@@ -24,7 +24,7 @@ import net.officefloor.compile.spi.governance.source.GovernanceSource;
 import net.officefloor.compile.spi.governance.source.impl.AbstractGovernanceSource;
 import net.officefloor.frame.api.build.None;
 import org.springframework.context.ApplicationContext;
-import org.springframework.data.repository.Repository;
+import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.TransactionDefinition;
 
 /**
@@ -32,7 +32,7 @@ import org.springframework.transaction.TransactionDefinition;
  *
  * @author Daniel Sagenschneider
  */
-public class SpringDataTransactionGovernanceSource extends AbstractGovernanceSource<Repository<?, ?>, None> {
+public class SpringDataTransactionGovernanceSource extends AbstractGovernanceSource<PlatformTransactionManager, None> {
 
     private final TransactionDefinition transactionDefinition;
 
@@ -60,10 +60,16 @@ public class SpringDataTransactionGovernanceSource extends AbstractGovernanceSou
     }
 
     @Override
-    protected void loadMetaData(MetaDataContext<Repository<?, ?>, None> context) throws Exception {
-        Class<Repository<?, ?>> repositoryClass = (Class) Repository.class;
-        context.setExtensionInterface(repositoryClass);
-        context.setGovernanceFactory(() -> new SpringDataTransactionGovernance(this.transactionDefinition, this.applicationContext));
+    protected void loadMetaData(MetaDataContext<PlatformTransactionManager, None> context) throws Exception {
+        context.setExtensionInterface(PlatformTransactionManager.class);
+
+        // Factory is invoked on activating governance for a function (regardless of the objects the
+        // function uses), so start the transaction then. Governing of managed objects would only start
+        // the transaction for functions depending on particular types of objects.
+        context.setGovernanceFactory(() -> {
+            PlatformTransactionManager transactionManager = this.applicationContext.getBeanProvider(PlatformTransactionManager.class).getObject();
+            return new SpringDataTransactionGovernance(transactionManager, transactionManager.getTransaction(this.transactionDefinition));
+        });
     }
 
 }

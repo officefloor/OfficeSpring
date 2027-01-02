@@ -322,6 +322,10 @@ transaction manager, so there is no file to write under `officefloor/govern/`:
 * `transaction` — a read-write transaction. Use for writes.
 * `readonly-transaction` — a read-only transaction. Use for reads.
 
+They are available whenever the application has a `PlatformTransactionManager` bean, so plain JDBC
+(`spring-boot-starter-jdbc`) is enough and Spring Data is not required. The transaction starts for
+every function listing the governance, whatever objects the function uses.
+
 ```yaml
 # officefloor/rest/article/{id}.GET.yml
 load:
